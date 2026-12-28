@@ -16,7 +16,9 @@ STATEMENT = "<statement>\n"  # everything before this is shared by a question's 
 
 _TAGS = "evidence|question|answer|statement|think|tool_call|tool_response"
 _CONTROL = re.compile(rf"<(?=\||/?(?:{_TAGS})\b)", re.IGNORECASE)
-_LINE = re.compile(r"\[(\d+)\]\s*(\S.*)")
+_HEADER = re.compile(r"S(\d+):")
+_MARKER = re.compile(r"[*_]*(?:\(?\d{1,3}[.)]|[-*•])[*_]*\s+(?=\S)")
+_ITEM = re.compile(r"-\s+(\S.*)")
 
 _SPLIT_RULES = {
     "small": (
@@ -36,14 +38,19 @@ def clean(text: str) -> str:
     return _CONTROL.sub("‹", text)
 
 
+def _plain(sentence: str) -> str:
+    """One line, without a leading list marker. "S3: 2. Rinse" made the model lose its place."""
+    line = " ".join(sentence.split())
+    marker = _MARKER.match(line)
+    return line[marker.end() :] if marker else line
+
+
 def split_prompt(method: str, sentences: list[str], question: str | None) -> Messages:
     if method not in _SPLIT_RULES:
         raise ValueError(f"no split prompt for {method}")
     if not sentences:
         raise ValueError("nothing to split")
-    numbered = "\n".join(
-        f"[{i}] {clean(' '.join(s.split()))}" for i, s in enumerate(sentences, 1)
-    )
+    numbered = "\n".join(f"S{i}: {clean(_plain(s))}" for i, s in enumerate(sentences, 1))
     asked = f"<question>\n{clean(question)}\n</question>\n\n" if question else ""
     return [
         {
@@ -59,12 +66,12 @@ def split_prompt(method: str, sentences: list[str], question: str | None) -> Mes
             "content": (
                 f"{asked}<answer>\n{numbered}\n</answer>\n\n"
                 f"List the claims made in each numbered sentence. {_SPLIT_RULES[method]}\n\n"
-                "Put each claim on its own line. Start the line with the number of the sentence it "
-                "comes from, like this:\n[1] first claim from sentence 1\n[1] second claim from sentence 1\n"
-                "[2] first claim from sentence 2\n\n"
-                "Cover every sentence, in order. If a sentence makes no factual claim, such as a "
-                "greeting or a heading, write the word NONE in place of a claim. For example, if "
-                "sentence 1 is a greeting, its only line is:\n[1] NONE\n\nWrite nothing else."
+                "Go through the sentences in order. For each one, write its label on a line, then "
+                "its claims below it, one per line, like this:\n"
+                "S1:\n- first claim made in S1\n- second claim made in S1\n"
+                "S2:\n- first claim made in S2\n\n"
+                "Include every sentence. If a sentence makes no factual claim, such as a greeting "
+                "or a heading, write - NONE under its label. Write nothing else."
             ),
         },
     ]
@@ -74,32 +81,30 @@ def parse_split(reply: str, count: int) -> list[list[str] | None] | None:
     """Claims for each sentence, or None if the reply cannot be read.
 
     Within the list, [] means the model wrote NONE and None means it skipped the sentence.
+    A NONE beside real claims is ignored.
     Two claims on one line are separated, and an exact repeat within a sentence is dropped.
     """
-    found: list[list[str] | None] = [None] * count
-    lines = [line.strip() for line in reply.splitlines() if line.strip()]
-    if not lines:
-        return None
-    for line in lines:
-        match = _LINE.fullmatch(line)
-        if (
-            not match
-            or not any(c.isalnum() for c in match[2])
-            or not 1 <= int(match[1]) <= count
-        ):
-            return None
-        index, claim = int(match[1]) - 1, match[2].strip()
-        if claim.rstrip(".").upper() == "NONE":
-            if found[index] is not None:
+    items: dict[int, list[str]] = {}
+    current = None
+    for line in filter(None, map(str.strip, reply.splitlines())):
+        if header := _HEADER.fullmatch(line):
+            current = int(header[1])
+            if not 1 <= current <= count or current in items:
                 return None
-            found[index] = []
-        elif found[index] == []:
-            return None
+            items[current] = []
+        elif current and (item := _ITEM.fullmatch(line)) and re.search(r"[^\W_]", item[1]):
+            items[current].append(item[1])
         else:
-            claims = found[index] or []
-            found[index] = claims + [
-                s.text for s in split_sentences(claim) if s.text not in claims
-            ]
+            return None
+    if not items:
+        return None
+
+    found: list[list[str] | None] = []
+    for number in range(1, count + 1):
+        lines = items.get(number, [])
+        real = [line for line in lines if line.strip(" .").upper() != "NONE"]
+        claims = [s.text for line in real for s in split_sentences(line)]
+        found.append(list(dict.fromkeys(claims)) if real or lines else None)
     return found
 
 
