@@ -1,0 +1,22 @@
+{
+  "frozen": "2026-12-28",
+  "model": "models--mlx-community--Qwen3.5-9B-4bit@8b2b98c00a6b4d291155e4890773ca8f769aee53 (mlx 0.33.0, mlx-lm 0.32.2, transformers 5.27.1)",
+  "files": {
+    "docs/METHODOLOGY.md": "7f88ccfb0f7fdf3d64b0ef72bcc6c1ad9d4e7710fb09efe4542c26485bc32de9",
+    "docs/data.sha256": "c24c13affce3166ac809fd0b9c8fc4aec86c71a9ab436beb3d6bcd0dbce08933",
+    "experiments/configs/design.toml": "171f58784d859f7588af3f8801b0fbc51d922e32cdeb49757ccaf4f6ecd49e26",
+    "scripts/analyze_primary.py": "f7f05105fa7202a96ced27fe5763a8fd1b1891b9c7f0d666aef464b10b351227",
+    "scripts/run_main.py": "0117ad0b792a59a675d02ef3d5d6ccd3944b05f65b7157a96508552ab19abf7c",
+    "src/claimvariance/components.py": "a885f31b3c232d39504fd443339c616bea511a1a9374f3d7ee38c581554b2466",
+    "src/claimvariance/data.py": "e01d6a848c9f0c638ce17077e5184b2e8fa9b979c671ce553450041b9c5ee6b5",
+    "src/claimvariance/evaluator.py": "3fc3892578d4d66cc7d0b71e5bcc1ada67a39b8f7fa04fbbba5d7919e159b72b",
+    "src/claimvariance/labels.py": "f3402396cb1f6dd7622be910a4e82f039e3366a45157c51a28de80d12ed8b782",
+    "src/claimvariance/mlx_model.py": "2b2343fdc7b9c440a032de32c5a10b3f3c8def3b288905c6b34937720e681060",
+    "src/claimvariance/primary.py": "1958db33e2c351f93185d03625f554570e1e96df5a44efda5f358d408b4c5fde",
+    "src/claimvariance/prompts.py": "d06941b84fec56eb1e71c6e99f68ac662b768d652d9021bd6999e04f951503c2",
+    "src/claimvariance/runner.py": "264cf1cdf098bb5418f6ebe14083935343acc681f84d3f9adaca345834a2b67d",
+    "src/claimvariance/sentences.py": "40f0d5598d0aa073e8ec098ba731c4cfd4bcf920dad5a00cf6af29b9c461cc27",
+    "src/claimvariance/store.py": "f3593d90e3808a3fe24b0a6af85dda569dcccd59ba30c9328f77925500f0096f",
+    "uv.lock": "467e23cd8552e2efe2da6992a4d2df8f7f154ba5ffae73c958ca34bd38e9e51f"
+  }
+}
