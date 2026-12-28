@@ -6,7 +6,7 @@ Many factuality evaluators split an answer into claims and check each one. Both 
 
 ## Current status
 
-Pre-inference. The package loads the data without its labels, cuts answers into sentences, splits and checks claims, and runs the primary analysis. Tests and simulations use invented data. The evaluator runs Qwen3.5-9B locally and passed its [pilot](docs/PILOT.md). There are no benchmark results.
+Pre-inference. The package loads the data without its labels, cuts answers into sentences, splits and checks claims, and runs the primary analysis. Tests and simulations use invented data. The evaluator runs Qwen3.5-9B locally and passed its [pilot](docs/PILOT.md). The [design is frozen](docs/protocol.lock.json) and the main run has not started. There are no benchmark results.
 
 ## Start here
 

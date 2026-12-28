@@ -59,7 +59,9 @@ Under the first rule re-splitting would win almost automatically. We report meas
 - **28 December 2026:** The second pilot passed every limit, see the [pilot report](PILOT.md). Add a "similar" verdict with a 10% margin, chosen from pilot-like simulations. No study question had been run.
 - **28 December 2026:** Use a jackknife interval for the primary ratio. It covered better than a percentile bootstrap on invented data.
 - **28 December 2026:** Changes after a pre-freeze review, with no study question run: buy whole numbers of checks at equal expected cost, replace the single verdict from earlier today with separate direction and size, and report margins of 0.95 and 0.85 beside 0.90.
-- **28 December 2026:** Drop the plan to recalculate with missing checks all passing or all failing. It cannot show the splitting noise a failed question would have had. Warn about any missing question instead.
+- **28 December 2026:** Drop the plan to recalculate with missing checks all passing or all failing. It cannot show the splitting noise a failed question would have had. Any missing question makes the conclusion provisional and triggers a stress test instead.
 - **28 December 2026:** Lock the human-label and budget-planner analyses separately, before any label is opened. The wording study is exploratory, is not part of the main run, and comes after the primary result.
+- **28 December 2026:** Measured the interval's error rate at decision boundaries with 20,000 or more studies per row. It is about 6%, not the nominal 5%. Kept the method and reported the rate.
+- **28 December 2026:** Froze the evaluator and primary analysis, with the 10% margin approved. Hashes are in [protocol.lock.json](protocol.lock.json).
 
 No study question had been run and no human scores by system had been computed when these decisions were made. For later changes, record the date, reason, whether results had been seen and which hashes changed.

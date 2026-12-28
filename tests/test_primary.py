@@ -2,7 +2,13 @@ import numpy as np
 import pytest
 
 from claimvariance.allocation import Cost, Design, Noise, cost, variance
-from claimvariance.primary import PrimaryResult, _t_quantile, analyze, noise_ratio
+from claimvariance.primary import (
+    PrimaryResult,
+    _t_quantile,
+    analyze,
+    noise_ratio,
+    stress_missing,
+)
 
 
 def panel(seed=0, questions=40, systems=6, splits=6):
@@ -106,6 +112,17 @@ def test_missing_question_is_dropped_for_every_system():
     a, b = run(data), run(kept)
     assert (a.questions, a.dropped) == (39, 1)
     assert a.ratio == pytest.approx(b.ratio)
+
+
+def test_missing_questions_widen_the_interval():
+    rng = np.random.default_rng(8)
+    mean = rng.uniform(0.3, 0.7, (40, 2, 4))
+    data = [mean, np.full_like(mean, 0.03), np.ones_like(mean), np.ones_like(mean)]
+    assert stress_missing(*data) == analyze(*data)
+    data[0][5, 1, 2] = np.nan
+    plain, stressed = analyze(*data), stress_missing(*data)
+    assert stressed.dropped == 1 and stressed.ratio == plain.ratio
+    assert stressed.low < plain.low and stressed.high > plain.high
 
 
 def test_too_much_missing_stops():

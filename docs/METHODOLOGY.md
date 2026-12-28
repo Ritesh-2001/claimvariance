@@ -1,6 +1,6 @@
 # Methodology
 
-**Revised after the [pilot](PILOT.md), not frozen yet.** The [settings file](../experiments/configs/design.toml) is tested against the code. Sections 1 to 4 are frozen before the model sees a study question. The secondary analyses in section 5 that use human labels or the budget planner get their own lock before any label is opened.
+**Frozen on 28 December 2026, after the [pilot](PILOT.md) and before any study question was run.** The [settings file](../experiments/configs/design.toml) is tested against the code. This covers the evaluator and the primary analysis. The secondary analyses in section 5 that use human labels or the budget planner get their own lock before any label is opened.
 
 ## 1. Data
 
@@ -29,7 +29,7 @@ Scoring by sentence gives every method and the human labels the same unit. Metho
 
 **Missed content.** If a sentence yields no claims, or is marked as having nothing to check, we check the original sentence and count that cost. We report how often this happens.
 
-**Technical failures.** Retry an unreadable or cut-off split once with a new logged seed, then check the original sentences instead. Retry a call that crashes once. If it still fails, mark the score as **missing, not unsupported**. Leave that question out of the primary analysis for all systems, and state how many are missing beside the result. Stop and fix the evaluator if more than 5% of questions are affected.
+**Technical failures.** Retry an unreadable or cut-off split once with a new logged seed, then check the original sentences instead. Retry a call that crashes once. If it still fails, mark the score as **missing, not unsupported**. Leave that question out of the primary analysis for all systems, and call the primary conclusion **provisional**. Report it beside a stress test: fill the missing questions with a copy of each observed question in turn, and take the widest interval. A conclusion that does not survive this is reported as unresolved. Stop and fix the evaluator if more than 5% of questions are affected.
 
 ## 3. Measuring noise
 
@@ -87,7 +87,7 @@ For example, if a split costs the same as a checking pass, re-splitting wins onc
 - **Interval:** leave out one question at a time, recalculate noise and cost, and build a 95% interval on the log ratio (a jackknife with a t quantile). Near-duplicate questions are left out together.
 - **Secondary budget:** repeat at three times one pass.
 
-This is an analysis of noise only. Both options have the same average score, so they share any consistent error and human labels cannot tell them apart.
+This is an analysis of noise only. Both options have the same expected score, so they share any consistent error. Their different noise can still put one closer to the human labels in a given run. Human agreement therefore cannot show which has less bias, and we report realized error against the labels separately.
 
 ## 5. Secondary analyses
 
@@ -115,11 +115,11 @@ The 200 divisions reuse the same questions, so their spread is not a confidence 
 
 - In simulation, the splitting-share interval is about 1 to 3 points wide with 68 questions and six splits, and covers the reference value 94% to 95% of the time. Real data will probably vary more.
 - If the gap varies by 20 points between questions, 68 questions detect a true five-point gap about 54% of the time. Many close pairs will stay unresolved.
-- The primary analysis was tested on 2,000 invented studies in each of 15 scenarios. Some copy the pilot's noise and costs, and some sit exactly on a decision boundary. Run it with `uv run python scripts/simulate_primary.py`.
-- **With no missing questions,** the interval covered the true ratio 93.1% to 95.8% of the time. A percentile bootstrap covered slightly less in an earlier version, so we chose the jackknife.
+- The primary analysis was tested on 2,000 invented studies in each of 16 scenarios, and 20,000 where the true ratio was chosen exactly. Some copy the pilot's noise and costs, and some sit exactly on a decision boundary. Run it with `uv run python scripts/simulate_primary.py`.
+- **With no missing questions,** the interval covered the true ratio 93.7% to 95.8% of the time. The precise rows put it at about 94%, so the nominal 95% interval is slightly too narrow. A percentile bootstrap covered slightly less in an earlier version, so we chose the jackknife.
 - **Pilot-like noise, cost in tokens** (true ratio 0.94): 72% of studies found the right direction, 48% called the difference similar, and none were wrong on either.
-- **Exactly on a boundary,** a firm answer was wrong 5.6% to 5.9% of the time. We had set a 5% limit before running this, so those three rows miss it. A 95% interval is expected to be wrong about 5% of the time there, and the limit left no room for simulation error. We kept the limit and the method.
-- **Missing questions are a real weakness.** When the three noisiest questions were removed, coverage fell to 82%. The 5% missing rule does not protect against this. The pilot had no crashes. If any question is missing in the main run, the analysis prints a warning and we treat the interval as too narrow.
+- **Exactly on a boundary,** a firm answer was wrong 6.0% to 6.2% of the time, with a simulation error of about ±0.3 points. This misses the 5% limit we set beforehand, and simulation error does not explain it. In a separate run of 40,000 studies per row, the interval sat wholly above the truth 4.4% to 4.7% of the time and wholly below it 1.4% to 1.5%, against 2.5% each if it were exact. So **a narrow result in favour of re-checking deserves more caution.** We kept the method and report its real error rate.
+- **Missing questions are a real weakness.** With the three noisiest questions removed, the most the 5% rule allows, coverage fell to 82%. The stress test in section 2 raised it to 97.7%. It assumes that a missing question is no more extreme than the most extreme one observed. The pilot had no crashes.
 
 ## 7. Safeguards
 

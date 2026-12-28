@@ -9,9 +9,9 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from claimvariance.primary import MARGIN, analyze, noise_ratio
+from claimvariance.primary import MARGIN, analyze, noise_ratio, stress_missing
 
-STUDIES = 2000
+STUDIES, BOUNDARY_STUDIES = 2000, 20000  # boundary error rates need more precision
 # Limits set before looking at the output of this version.
 MIN_COVERAGE, MAX_FALSE = 0.925, 0.05
 PILOT = (0.8, 0.9, 0.7)  # reproduces the second pilot's noise
@@ -32,7 +32,8 @@ SCENARIOS = (
     (PILOT, f"={1 / MARGIN}", "on the upper margin"),
     (PILOT, "=0.93", "just inside the margin"),
     (PILOT, "=0.87", "just outside the margin"),
-    (PILOT, 0.46, "pilot, 3 noisiest questions missing"),
+    (PILOT, 0.46, "pilot, 3 noisiest missing"),
+    (PILOT, 0.46, "pilot, 3 noisiest missing, stress-tested"),
 )
 
 
@@ -68,23 +69,26 @@ def reference(shape, price, rng, batches=20):
 
 
 def run(index):
-    shape, price, note = SCENARIOS[index]
-    truth, price = reference(shape, price, np.random.default_rng([99, index]))
+    shape, price_rule, note = SCENARIOS[index]
+    truth, price = reference(shape, price_rule, np.random.default_rng([99, index]))
     rng = np.random.default_rng([20261228, index])
+    studies = BOUNDARY_STUDIES if isinstance(price_rule, str) else STUDIES
+    method = stress_missing if "stress" in note else analyze
     results = []
-    for _ in range(STUDIES):
+    for _ in range(studies):
         data = simulate(68, *shape, price, rng)
         if "missing" in note:
             noise = data[0].var(-1, ddof=1).mean(1) + data[1].mean((1, 2))
             data[0][np.argsort(noise)[-3:]] = np.nan
-        results.append(analyze(*data))
+        results.append(method(*data))
 
     def share(test):
-        return sum(map(test, results)) / STUDIES
+        return sum(map(test, results)) / studies
 
     right = "re-split" if truth < 1 else "re-check" if truth > 1 else None
     inside = MARGIN < truth < 1 / MARGIN
     covered = share(lambda r: r.low <= truth <= r.high)
+    error = 1.96 * (covered * (1 - covered) / studies) ** 0.5
     wrong_way = share(lambda r: r.direction not in (right, "unresolved"))
     wrong_size = share(lambda r: r.size() == ("meaningful" if inside else "similar"))
     if truth in (MARGIN, 1 / MARGIN):  # on the line, either firm answer is a mistake
@@ -92,7 +96,7 @@ def run(index):
     passed = covered >= MIN_COVERAGE and max(wrong_way, wrong_size) <= MAX_FALSE
     return (
         f"| {', '.join(map(str, shape))} | {price:.2f} | {note} | {truth:.3f} "
-        f"| {np.mean([r.ratio for r in results]):.3f} | {covered:.1%} "
+        f"| {np.mean([r.ratio for r in results]):.3f} | {covered:.1%} ± {error:.1%} "
         f"| {np.mean([r.high - r.low for r in results]):.3f} "
         f"| {share(lambda r: r.direction == right):.1%} | {wrong_way:.1%} "
         f"| {share(lambda r: r.size() == 'similar'):.1%} "
@@ -109,7 +113,8 @@ def main():
     )
     with ProcessPoolExecutor(max_workers=6) as pool:
         print("\n".join(pool.map(run, range(len(SCENARIOS)))))
-    print(f"\n{STUDIES} studies per row. Coverage near 95% is known to about ±1 point.")
+    print(f"\n{STUDIES} studies per row, {BOUNDARY_STUDIES} where the true ratio was chosen.")
+    print("± is the 95% simulation error of the coverage.")
 
 
 if __name__ == "__main__":

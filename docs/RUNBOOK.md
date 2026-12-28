@@ -13,7 +13,7 @@ uv run --locked python scripts/simulate_design.py
 uv run --locked python scripts/simulate_primary.py
 ~~~
 
-Expect a consistent lock, passing tests and clean style checks. The precision script prints 24 assumed scenarios. At SD 20 and n=68 the nominal half-width is 4.75 points. The simulation uses four worker processes, 400 trials per scenario and 500 bootstrap draws per trial. Its twelve rows compare estimates with an independent 20,000-question Monte Carlo approximation. Coverage can fall below 95%. The exact two-point distribution test in test_design.py provides a separate analytical check. The primary simulation runs 2,000 invented studies in each of 15 scenarios in about 10 seconds. Four rows are expected to say NO, for the reasons in the [methodology](METHODOLOGY.md#6-precision). None of these scripts measures model performance.
+Expect a consistent lock, passing tests and clean style checks. The precision script prints 24 assumed scenarios. At SD 20 and n=68 the nominal half-width is 4.75 points. The simulation uses four worker processes, 400 trials per scenario and 500 bootstrap draws per trial. Its twelve rows compare estimates with an independent 20,000-question Monte Carlo approximation. Coverage can fall below 95%. The exact two-point distribution test in test_design.py provides a separate analytical check. The primary simulation runs 2,000 invented studies in each of 16 scenarios, and 20,000 in five of them, in about 20 seconds. Four rows are expected to say NO, for the reasons in the [methodology](METHODOLOGY.md#6-precision). None of these scripts measures model performance.
 
 ## Data provenance
 
@@ -28,7 +28,7 @@ Expect two OK lines. Stop on mismatch. Then run `uv run --locked python scripts/
 
 ## Main run
 
-Freeze only after review and approval. The freeze records hashes, and later steps refuse to start if a frozen file, the data or the model changes.
+The study is already frozen, so skip the freeze step unless a dated change in the [plan](PLAN.md) requires it again. The freeze records hashes, and later steps refuse to start if a frozen file, the data or the model changes.
 
 ~~~sh
 export HF_HUB_OFFLINE=1

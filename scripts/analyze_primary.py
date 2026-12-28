@@ -7,7 +7,7 @@ from pathlib import Path
 
 from claimvariance.data import load_answers
 from claimvariance.evaluator import Evaluator, panel
-from claimvariance.primary import ANALYSES, MARGINS, analyze
+from claimvariance.primary import ANALYSES, MARGINS, analyze, stress_missing
 from claimvariance.protocol import verify, verify_data
 from claimvariance.store import RunStore
 
@@ -26,6 +26,13 @@ class SavedOnly:
     verdict = generate
 
 
+def describe(label, result):
+    sizes = ", ".join(f"{m} {result.size(m)}" for m in MARGINS)
+    print(f"  {label}: {result.ratio:.3f} ({result.low:.3f} to {result.high:.3f})")
+    print(f"    less noise: {result.direction}")
+    print(f"    size of the difference by margin: {sizes}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     data = LOCAL / "datasets" / "claimvariance" / "ragtruth-plus-plus"
@@ -41,16 +48,15 @@ def main():
     with RunStore(calls) as store:
         evaluator = Evaluator(SavedOnly(lock["model"]), store)
         for role, method, unit, budget in ANALYSES:
-            result = analyze(*panel(evaluator, questions, method, unit), budget=budget)
+            data = panel(evaluator, questions, method, unit)
+            result = analyze(*data, budget=budget)
             print(f"\n{role}: {method}, cost in {unit}, budget {budget}")
-            print(f"  less noise: {result.direction}")
-            sizes = ", ".join(f"{m} {result.size(m)}" for m in MARGINS)
-            print(f"  size of the difference by margin: {sizes}")
             if result.dropped:
-                print(
-                    f"  WARNING: {result.dropped} questions are missing. If they were the "
-                    "noisiest, this interval is too narrow. See docs/METHODOLOGY.md."
-                )
+                print(f"  PROVISIONAL: {result.dropped} questions are missing")
+                describe("observed questions only", result)
+                describe("allowing for missing", stress_missing(*data, budget=budget))
+            else:
+                describe("all questions", result)
             print(json.dumps(asdict(result), indent=2))
 
 

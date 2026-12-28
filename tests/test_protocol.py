@@ -103,4 +103,4 @@ def test_rehearsal_from_run_to_analysis(tmp_path, monkeypatch, capsys):
     run(Varied(), questions, Settings(), tmp_path, lambda line: None)
     script.main()
     shown = capsys.readouterr().out
-    assert shown.count("less noise:") == 4 and "WARNING" not in shown
+    assert shown.count("less noise:") == 4 and "PROVISIONAL" not in shown

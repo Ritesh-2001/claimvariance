@@ -1,6 +1,6 @@
 """Primary analysis: is re-splitting or re-checking the better use of an equal budget?"""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import exp, sqrt
 from statistics import NormalDist
 
@@ -153,3 +153,23 @@ def analyze(
         questions=int(keep.sum()),
         dropped=dropped,
     )
+
+
+def stress_missing(mean, check_var, split_cost, check_cost, *, budget: int = BUDGET):
+    """Widen the interval to allow for missing questions. Any conclusion stays provisional.
+
+    Fills every missing question with a copy of one observed question, trying each in turn,
+    and keeps the lowest and highest interval ends seen. This assumes that missing questions
+    are no more extreme than the most extreme one observed.
+    """
+    data = [np.asarray(a, float) for a in (mean, check_var, split_cost, check_cost)]
+    result = analyze(*data, budget=budget)
+    if not result.dropped:
+        return result
+    gone = np.any([np.isnan(a).any(axis=(1, 2)) for a in data], axis=0)
+    low, high = result.low, result.high
+    for stand_in in np.flatnonzero(~gone):
+        source = np.where(gone, stand_in, np.arange(len(gone)))
+        filled = analyze(*(a[source] for a in data), budget=budget)
+        low, high = min(low, filled.low), max(high, filled.high)
+    return replace(result, low=low, high=high)
