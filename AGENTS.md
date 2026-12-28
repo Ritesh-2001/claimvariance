@@ -6,8 +6,8 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 - Stage: building (design written, evaluator not started, no results)
 - Primary question: re-split or re-check at equal cost, once all 68 questions are used
 - Done: primary analysis, data loader, sentence rules, draft prompts, evaluator and saved runs (tested with a fake model)
-- Now: pilot with Qwen3.5-9B, literature checks
-- Next: review the pilot, then freeze. Do not start the main run without approval
+- Done: pilot passed, see docs/PILOT.md
+- Now: review before the freeze. Next: freeze, then the main run. Do not start either without approval
 
 ## Stack
 - Python 3.12 via uv, numpy. MLX-LM is the optional `mlx` extra.
@@ -15,7 +15,8 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 
 ## Commands
 - Setup: `uv sync --locked --offline --extra mlx`
-- Pilot: `uv run --no-sync python scripts/pilot.py --model <local snapshot folder>`, then `scripts/pilot_report.py`
+- Pilot: `uv run --no-sync python scripts/pilot.py --model <local snapshot folder> --out <new folder>`, then `scripts/pilot_report.py --run <that folder>`
+- Main study: `scripts/freeze.py`, `scripts/run_main.py`, then `scripts/analyze_primary.py`
 - Test: `uv run pytest -q`
 - Lint/format: `uv run ruff check . && uv run ruff format --check .`
 - Primary analysis simulation: `uv run python scripts/simulate_primary.py`
@@ -27,6 +28,8 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 - `src/claimvariance/prompts.py`: draft split and check prompts, reply parsing
 - `src/claimvariance/evaluator.py`: split, check and score, plus the panel for primary.py
 - `src/claimvariance/mlx_model.py`: local Qwen through MLX, reads the evidence once per question
+- `src/claimvariance/runner.py`: scores all questions, resumable
+- `src/claimvariance/protocol.py`: freeze lock. After the freeze, do not edit the files it lists
 - `src/claimvariance/store.py`: saved model calls for resuming. Files hold dataset text, keep them outside Git
 - `src/claimvariance/labels.py`: human labels. Never import it from inference code
 - `src/claimvariance/components.py`: split and check variance, bootstrap interval

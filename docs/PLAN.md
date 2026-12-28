@@ -56,6 +56,7 @@ Under the first rule re-splitting would win almost automatically. We report meas
 - **28 December 2026:** Charge for the evidence once per checking pass. Approved before any model had run.
 - **28 December 2026:** Use Qwen3.5-9B for the pilot and main run. Qwen has released no newer model of that size. Larger, newer ones are left for a later second-checker test.
 - **28 December 2026:** First pilot: 13% of splits were unreadable at the first try, and about 1 claim in 10 landed on the wrong sentence in answers with numbered lists. The split prompt now groups claims under each sentence and hides list numbers. Repeating the pilot.
+- **28 December 2026:** The second pilot passed every limit, see the [pilot report](PILOT.md). Add a "similar" verdict with a 10% margin, chosen from pilot-like simulations. No study question had been run.
 - **28 December 2026:** Use a jackknife interval for the primary ratio. It covered better than a percentile bootstrap on invented data.
 
 No study question had been run and no human scores by system had been computed when these decisions were made. For later changes, record the date, reason, whether results had been seen and which hashes changed.

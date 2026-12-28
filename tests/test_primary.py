@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from claimvariance.allocation import Cost, Design, Noise, cost, variance
-from claimvariance.primary import _t_quantile, analyze, noise_ratio
+from claimvariance.primary import PrimaryResult, _t_quantile, analyze, noise_ratio
 
 
 def panel(seed=0, questions=40, systems=6, splits=6):
@@ -129,3 +129,18 @@ def test_reject_bad_shapes_and_settings():
         run(data, groups=np.arange(40) // 5)
     with pytest.raises(ValueError):
         run([np.full_like(data[0], 1.0), np.zeros_like(data[1]), *data[2:]])
+
+
+@pytest.mark.parametrize(
+    "low, high, expected",
+    [
+        (0.92, 1.08, "similar"),
+        (0.92, 0.98, "re-split"),
+        (1.02, 1.05, "re-check"),
+        (0.85, 1.05, "unresolved"),
+        (0.95, 1.15, "unresolved"),
+    ],
+)
+def test_near_ties(low, high, expected):
+    rest = dict.fromkeys(PrimaryResult.__dataclass_fields__, 1.0) | {"low": low, "high": high}
+    assert PrimaryResult(**rest).verdict == expected

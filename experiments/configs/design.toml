@@ -1,4 +1,4 @@
-# Planning values only. No code reads this file yet. Freeze after the pilot.
+# The study settings in one place. The code sets the same values and does not read this file.
 status = "draft"
 seed = 20261228
 
@@ -17,7 +17,8 @@ method = "small"
 questions = 68
 budget = 2.0  # multiples of one split plus one checking pass
 statistic = "noise ratio, re-split over re-check"
-cost_unit = "input plus output tokens"
+cost_unit = "input plus output tokens, evidence once per checking pass"
+similar_margin = 0.9  # similar if the interval lies between 0.9 and 1/0.9
 interval = "leave-one-question-out jackknife on the log ratio, t quantile"
 max_missing_questions = 0.05
 

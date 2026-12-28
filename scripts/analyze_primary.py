@@ -1,0 +1,56 @@
+"""Compute the primary result from the finished main run. Uses no human labels."""
+
+import argparse
+import json
+from dataclasses import asdict
+from pathlib import Path
+
+from claimvariance.data import load_answers
+from claimvariance.evaluator import Evaluator, panel
+from claimvariance.primary import analyze
+from claimvariance.protocol import verify, verify_data
+from claimvariance.store import RunStore
+
+LOCAL = Path.home() / "local-data"
+
+
+class SavedOnly:
+    """Stands in for the model, so analysis can never make a new call."""
+
+    def __init__(self, name: str):
+        self.name = name
+
+    def generate(self, *_, **__):
+        raise SystemExit("The main run is not complete. Finish scripts/run_main.py first.")
+
+    verdict = generate
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    data = LOCAL / "datasets" / "claimvariance" / "ragtruth-plus-plus"
+    parser.add_argument("--data", type=Path, default=data)
+    parser.add_argument("--run", type=Path, default=LOCAL / "runs" / "claimvariance" / "main")
+    args = parser.parse_args()
+    lock = verify()
+    verify_data(args.data)
+    calls = args.run / "calls.jsonl"
+    if not calls.exists():
+        raise SystemExit("There is no main run yet.")
+    questions = load_answers(args.data)
+    with RunStore(calls) as store:
+        evaluator = Evaluator(SavedOnly(lock["model"]), store)
+        settings = (
+            ("PRIMARY", "small", "tokens", 2),
+            ("secondary", "small", "seconds", 2),
+            ("secondary", "small", "tokens", 3),
+            ("secondary", "self_contained", "tokens", 2),
+        )
+        for role, method, unit, budget in settings:
+            result = analyze(*panel(evaluator, questions, method, unit), budget=budget)
+            print(f"{role}: {method}, cost in {unit}, budget {budget}: {result.verdict}")
+            print(json.dumps(asdict(result), indent=2))
+
+
+if __name__ == "__main__":
+    main()

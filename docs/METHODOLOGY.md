@@ -79,6 +79,7 @@ D / V  >  r / (2 + r),   where r = b / c
 For example, if a split costs the same as a checking pass, re-splitting wins once splitting noise exceeds a third of checking noise.
 
 - **Cost** is input plus output tokens, including retries and fallbacks. A checking pass pays for the evidence once, because a tool can keep it in memory, plus the rest of each check. Repeat with measured seconds, and plot the result against `r`, because prompt caching and pricing change it.
+- **Verdict:** re-split if the interval is below 1, re-check if it is above 1, similar if it lies between 0.90 and 1.11 and includes 1, and otherwise unresolved. The 10% margin was chosen after the pilot and before any study question was run.
 - **Part checks:** `2 + b/c` may not be a whole number. Treat it as an average across questions, and also report the whole numbers on either side.
 - **Interval:** leave out one question at a time, recalculate noise and cost, and build a 95% interval on the log ratio (a jackknife with a t quantile). Near-duplicate questions are left out together.
 - **Secondary budget:** repeat at three times one pass.
@@ -111,9 +112,8 @@ The 200 divisions reuse the same questions, so their spread is not a confidence 
 
 - In simulation, the splitting-share interval is about 1 to 3 points wide with 68 questions and six splits, and covers the reference value 94% to 95% of the time. Real data will probably vary more.
 - If the gap varies by 20 points between questions, 68 questions detect a true five-point gap about 54% of the time. Many close pairs will stay unresolved.
-- The primary analysis was tested on 1,000 invented studies in each of seven scenarios, with uneven costs and missed content. Its interval covered the reference ratio 93.2% to 95.3% of the time. A percentile bootstrap covered slightly less, so we chose the jackknife.
-- No invented study favoured the wrong option. When the true ratio was within about 7% of 1, most studies were unresolved in two of three scenarios.
-- Repeat this simulation with noise and costs like those seen in the pilot before freezing. Run it with `uv run python scripts/simulate_primary.py`.
+- The primary analysis was tested on 1,000 invented studies in each of nine scenarios, with uneven costs and missed content. Two of them copy the noise and costs of the [pilot](PILOT.md). Its interval covered the reference ratio 93.2% to 95.3% of the time. A percentile bootstrap covered slightly less, so we chose the jackknife.
+- At most 0.1% of invented studies favoured the wrong option. With pilot-like noise and token costs, 6% were unresolved. With pilot-like time costs, none were. Run it with `uv run python scripts/simulate_primary.py`.
 
 ## 7. Safeguards
 

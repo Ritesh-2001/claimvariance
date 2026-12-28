@@ -8,6 +8,7 @@ import numpy as np
 
 MAX_MISSING = 0.05
 MIN_GROUPS = 10
+SIMILAR = 0.9  # an interval inside 0.9 to 1/0.9 counts as no meaningful difference
 
 
 @dataclass(frozen=True)
@@ -30,7 +31,9 @@ class PrimaryResult:
     def verdict(self) -> str:
         if self.high < 1:
             return "re-split"
-        return "re-check" if self.low > 1 else "unresolved"
+        if self.low > 1:
+            return "re-check"
+        return "similar" if self.low > SIMILAR and self.high < 1 / SIMILAR else "unresolved"
 
 
 def noise_ratio(split, check, cost_ratio, budget: int = 2, checks=None):

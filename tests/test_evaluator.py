@@ -239,6 +239,10 @@ def test_full_path_to_primary_result(store):
     result = analyze(*data)
     assert result.low < result.ratio < result.high
     assert result.cost_ratio == pytest.approx(120 / 153)
+    timed = panel(
+        Evaluator(NoisyModel(), store, Settings(splits=3)), questions, "small", "seconds"
+    )
+    assert analyze(*timed).cost_ratio == pytest.approx(1 / 0.3)
 
 
 def test_panel_marks_failures_as_missing(store):

@@ -203,14 +203,18 @@ class Evaluator:
         )
 
 
-def panel(evaluator: Evaluator, questions: Iterable[Question], method: str):
+def panel(
+    evaluator: Evaluator, questions: Iterable[Question], method: str, unit: str = "tokens"
+):
     """Score everything for one splitting method, as input for primary.analyze.
 
-    Returns mean, checking variance, split tokens and check tokens, each shaped (question,
-    system, split). A failed score is NaN in all four.
+    Returns mean, checking variance, split cost and check cost, each shaped (question,
+    system, split). unit is tokens or seconds. A failed score is NaN in all four.
     """
     if method == "sentence":
         raise ValueError("whole sentences have no splits to compare")
+    if unit not in ("tokens", "seconds"):
+        raise ValueError("unit must be tokens or seconds")
     questions = list(questions)
     systems = {tuple(a.system for a in q.answers) for q in questions}
     if len(systems) != 1:
@@ -223,5 +227,6 @@ def panel(evaluator: Evaluator, questions: Iterable[Question], method: str):
                 scored = evaluator.score(question, answer, method, k)
                 if scored.support is not None:
                     moments = score_moments(np.array(scored.support))
-                    out[:, i, j, k] = (*moments, scored.split_tokens, scored.check_tokens)
+                    costs = (getattr(scored, f"{step}_{unit}") for step in ("split", "check"))
+                    out[:, i, j, k] = (*moments, *costs)
     return tuple(out)
