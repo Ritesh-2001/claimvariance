@@ -1,0 +1,31 @@
+# Planning values only. No code reads this file yet. Freeze after the pilot.
+status = "draft"
+seed = 20261228
+
+[data]
+questions = 68
+systems = 6
+
+[runs]
+splits = 6
+temperature = 0.7
+checker_passes = 1
+
+[primary]
+question = "re-split versus re-check at equal cost"
+method = "small"
+questions = 68
+budget = 2.0  # multiples of one split plus one checking pass
+statistic = "noise ratio, re-split over re-check"
+cost_unit = "input plus output tokens"
+bootstrap_draws = 2000
+max_missing_questions = 0.05
+
+[secondary]
+methods = ["small", "self_contained", "sentence"]
+repeat_budget = 3.0
+divisions = 200
+max_splits = 3
+max_checks = 3
+planner_budgets = [0.25, 0.5, 1.0, 2.0, 3.0]
+question_prices = [0, 1, 5]  # multiples of one pass

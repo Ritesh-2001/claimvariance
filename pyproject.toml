@@ -1,0 +1,17 @@
+[project]
+name = "claimvariance"
+version = "0.1.0"
+description = "Measure how claim splitting and claim checking each add noise to LLM factuality scores."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2"]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff"]
+
+[tool.ruff]
+line-length = 96

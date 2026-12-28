@@ -1,0 +1,30 @@
+# Offline runbook
+
+Run from the repository root with uv and Python 3.12. The statistical checks need no model or benchmark. Stop on missing dependencies and review before changing the environment.
+
+~~~sh
+export UV_OFFLINE=1 HF_HUB_OFFLINE=1
+uv lock --check
+uv run --locked pytest -q
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked python scripts/precision.py
+uv run --locked python scripts/simulate_design.py
+~~~
+
+Expect a consistent lock, passing tests and clean style checks. The precision script prints 24 assumed scenarios. At SD 20 and n=68 the nominal half-width is 4.75 points. The simulation uses four worker processes, 400 trials per scenario and 500 bootstrap draws per trial. Its twelve rows compare estimates with an independent 20,000-question Monte Carlo approximation. Coverage can fall below 95%. The exact two-point distribution test in test_design.py provides a separate analytical check. Neither script measures model performance.
+
+## Data provenance
+
+The [upstream tree](https://huggingface.co/datasets/blue-guardrails/ragtruth-plus-plus/tree/afaec19e64122b4a58718dc31bcd555c97460233) identifies a reference revision. The original local download revision is unconfirmed. Preserve [local SHA-256 hashes](data.sha256) as the byte-level identity and reconcile upstream provenance before freeze. The local spans.csv corresponds to upstream hallucination_spans.csv. No redistribution rights are assumed.
+
+~~~sh
+manifest="$PWD/docs/data.sha256"
+(cd "$HOME/local-data/datasets/claimvariance/ragtruth-plus-plus" && shasum -a 256 -c "$manifest")
+~~~
+
+Expect two OK lines. Stop on mismatch. Never fetch replacement files automatically. Keep raw inputs, prompts containing benchmark text, logs and model outputs under ~/local-data outside Git.
+
+## Before inference
+
+No evaluator command exists yet. Obtain explicit permission for dependency changes, additional data and model runs. Check cached snapshots offline, AC power, available disk, memory and swap. Pilot on separate prompts only. Freeze limits, resumable cache keys and stop policy before a main run. Verify completion by IDs and errors before joining annotations. No public repository, upload or push without approval.
