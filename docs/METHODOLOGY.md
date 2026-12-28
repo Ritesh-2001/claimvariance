@@ -6,15 +6,15 @@
 
 The study uses RAGTruth++: 68 prompts (39 question answering, 29 summaries), each answered by the same six models. That gives 408 answers, 15 paired system comparisons and 865 human-marked unsupported spans. The six are GPT-4, GPT-3.5, Mistral 7B and Llama 2 at 7B, 13B and 70B.
 
-- Check IDs, span positions, duplicates and pairing before use. Group near-duplicate prompts and resample them together.
+- `scripts/check_data.py` checks IDs, span positions, duplicates and pairing. The local copy passes, and no two prompts have near-duplicate evidence.
 - Pilot on ten original RAGTruth training prompts, after approval to download them. Block any that overlap with the study prompts.
 - Keep human labels and system names out of model inputs, and keep labels sealed until all planned runs finish.
 
-So far we have seen only the structure, total label counts and a few example spans.
+So far we have seen only the structure, total label counts, a few example spans and some unlabelled answer text.
 
 ## 2. Evaluator
 
-1. **Cut into sentences** with fixed rules.
+1. **Cut into sentences** with fixed rules. This gives 2,305 sentences, a median of 5 per answer. We checked the rules on the study answers without looking at their labels.
 2. **Split.** The model sees the whole answer with numbered sentences and lists the claims in each.
 3. **Check.** The model sees the evidence and one claim, and replies with one token: supported or unsupported.
 4. **Score.** A sentence passes if all its claims pass. The answer's score is the share of sentences that pass.

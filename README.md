@@ -6,7 +6,7 @@ Many factuality evaluators split an answer into claims and check each one. Both 
 
 ## Current status
 
-Pre-inference. The statistical package estimates nested variance, runs the primary analysis, plans balanced designs and replays one held-out system pair. Tests and simulations use invented data. The evaluator is not built yet. There are no benchmark results.
+Pre-inference. The package loads the data without its labels, cuts answers into sentences, estimates nested variance and runs the primary analysis. Tests and simulations use invented data. The evaluator is not built yet. There are no benchmark results.
 
 ## Start here
 

@@ -24,7 +24,7 @@ manifest="$PWD/docs/data.sha256"
 (cd "$HOME/local-data/datasets/claimvariance/ragtruth-plus-plus" && shasum -a 256 -c "$manifest")
 ~~~
 
-Expect two OK lines. Stop on mismatch. Never fetch replacement files automatically. Keep raw inputs, prompts containing benchmark text, logs and model outputs under ~/local-data outside Git.
+Expect two OK lines. Stop on mismatch. Then run `uv run --locked python scripts/check_data.py`, which should report 68 questions, 408 answers and 865 human spans with none lost. Never fetch replacement files automatically. Keep raw inputs, prompts containing benchmark text, logs and model outputs under ~/local-data outside Git.
 
 ## Before inference
 
