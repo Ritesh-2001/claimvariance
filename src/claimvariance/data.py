@@ -100,6 +100,45 @@ def load_answers(folder: Path) -> list[Question]:
     return sorted(questions, key=lambda q: q.id)
 
 
+def load_pilot(
+    folder: Path, study: list[Question], per_task: int, systems: tuple[str, ...], seed: int
+) -> list[Question]:
+    """Pick original RAGTruth training prompts that do not overlap with the study.
+
+    Only the text is read. The labels in response.jsonl are ignored.
+    """
+    folder = Path(folder)
+    with open(folder / "source_info.jsonl", encoding="utf-8") as file:
+        sources = {row["source_id"]: row["prompt"] for row in map(json.loads, file)}
+    answers = defaultdict(dict)
+    with open(folder / "response.jsonl", encoding="utf-8") as file:
+        for row in map(json.loads, file):
+            if row["split"] == "train" and row["model"] in systems and row["response"].strip():
+                answer = Answer(f"pilot-{row['id']}", row["model"], row["response"])
+                answers[row["source_id"]][row["model"]] = answer
+    order = sorted(answers, key=lambda s: hashlib.sha256(f"{seed}|{s}".encode()).digest())
+    chosen: list[Question] = []
+    counts = {"qa": 0, "summary": 0}
+    for source in order:
+        if set(answers[source]) != set(systems):
+            continue
+        try:
+            task, question, evidence = parse_prompt(sources[source])
+        except ValueError:
+            continue  # data-to-text prompts are not part of the study
+        if counts[task] >= per_task:
+            continue
+        others = [q.evidence for q in (*study, *chosen)]
+        if duplicate_groups([evidence, *others], 0.2).count(0) > 1:
+            continue
+        counts[task] += 1
+        ordered = tuple(answers[source][s] for s in sorted(systems))
+        chosen.append(Question(f"pilot-{source}", task, question, evidence, ordered))
+        if all(n == per_task for n in counts.values()):
+            return chosen
+    raise ValueError("not enough separate training prompts")
+
+
 def duplicate_groups(texts: list[str], threshold: float = 0.5) -> list[int]:
     """Give near-duplicate texts the same number, for grouped resampling.
 

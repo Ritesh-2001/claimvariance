@@ -18,17 +18,17 @@ Times are part-time estimates until the pilot is done. **The first full result i
 - **Do more than 5% of splits fail to parse?** Fix the prompt and repeat the pilot.
 - **Would the main run take over 40 hours?** Drop to four splits before cutting questions.
 
-## Open decision: how to charge for checking
+## Why the cost rule matters
 
-Every check needs the evidence, so the answer depends on whether each check pays to read it again. These are rough estimates from the study's prompt lengths, assuming 2.5 claims per sentence. No model was run.
+The winner depends on what a checking pass costs. These are rough estimates from the study's prompt lengths, assuming 2.5 claims per sentence.
 
 | Cost rule | Split cost ÷ check cost | Re-splitting wins if splitting noise ÷ checking noise is above |
 | --- | --- | --- |
-| Tokens, evidence read again for every claim (current) | 0.06 | 0.03 |
-| Tokens, evidence read once per checking pass | 0.50 | 0.20 |
+| Tokens, evidence charged for every claim | 0.06 | 0.03 |
+| **Tokens, evidence charged once per checking pass (chosen)** | 0.50 | 0.20 |
 | Assumed local speed, evidence read once | 3.4 | 0.63 |
 
-Under the current rule re-splitting would win almost automatically, so the primary question would test very little. **Proposed:** charge for the evidence once per checking pass, report measured time as a second result, and show the outcome across all cost ratios. Decide before the freeze.
+Under the first rule re-splitting would win almost automatically. We report measured time as a second result and show the outcome across all cost ratios.
 
 ## Main risks
 
@@ -41,8 +41,8 @@ Under the current rule re-splitting would win almost automatically, so the prima
 
 ## Needs approval
 
-- Downloading original RAGTruth for the pilot
-- Adding MLX-LM and running any model
+- Creating a GitHub repository to push to
+- Downloading any other model or dataset
 - Publishing. RAGTruth++ states no licence, so ask its authors about terms first
 
 ## Decision log
@@ -54,6 +54,8 @@ Under the current rule re-splitting would win almost automatically, so the prima
 - **28 December 2026:** Make re-splitting versus re-checking at equal cost the primary question. This replaces a comparison of probability and sampled verdicts, whose direction follows from theory.
 - **28 December 2026:** Record technical failures as missing instead of unsupported.
 - **28 December 2026:** Sentence rules keep citations such as (Passage 2) with the sentence before. This was changed after reading unlabelled study answers.
+- **28 December 2026:** Charge for the evidence once per checking pass. Approved before any model had run.
+- **28 December 2026:** Use Qwen3.5-9B for the pilot and main run. Qwen has released no newer model of that size. Larger, newer ones are left for a later second-checker test.
 - **28 December 2026:** Use a jackknife interval for the primary ratio. It covered better than a percentile bootstrap on invented data.
 
 No study question had been run and no human scores by system had been computed when these decisions were made. For later changes, record the date, reason, whether results had been seen and which hashes changed.

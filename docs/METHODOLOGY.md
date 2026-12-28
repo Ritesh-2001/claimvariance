@@ -78,7 +78,7 @@ D / V  >  r / (2 + r),   where r = b / c
 
 For example, if a split costs the same as a checking pass, re-splitting wins once splitting noise exceeds a third of checking noise.
 
-- **Cost** is input plus output tokens, including retries and fallbacks. **This rule is under review**, see the open decision in the [work plan](PLAN.md#open-decision-how-to-charge-for-checking). Repeat with measured seconds, and plot the result against `r`, because prompt caching and pricing change it.
+- **Cost** is input plus output tokens, including retries and fallbacks. A checking pass pays for the evidence once, because a tool can keep it in memory, plus the rest of each check. Repeat with measured seconds, and plot the result against `r`, because prompt caching and pricing change it.
 - **Part checks:** `2 + b/c` may not be a whole number. Treat it as an average across questions, and also report the whole numbers on either side.
 - **Interval:** leave out one question at a time, recalculate noise and cost, and build a 95% interval on the log ratio (a jackknife with a t quantile). Near-duplicate questions are left out together.
 - **Secondary budget:** repeat at three times one pass.

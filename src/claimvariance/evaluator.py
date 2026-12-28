@@ -36,7 +36,9 @@ class Verdict:
     mass: float  # share of all probability on Yes and No together
     input_tokens: int
     output_tokens: int
-    seconds: float
+    seconds: float  # after the shared part
+    shared_tokens: int = 0  # input tokens before the statement, the same for every claim
+    shared_seconds: float = 0.0
 
 
 class Model(Protocol):
@@ -68,6 +70,9 @@ class Scored:
     status holds one entry per sentence: claims, none (the splitter wrote NONE), skipped (it
     left the sentence out), unreadable (no usable split) or whole (the sentence method). All
     but the first check the original sentence.
+
+    A checking pass covers every claim in one split. It pays for the evidence once, since a
+    tool can keep it in memory, plus the rest of each check.
     """
 
     support: tuple[float, ...] | None
@@ -169,18 +174,24 @@ class Evaluator:
             status = tuple("skipped" if c is None else "claims" if c else "none" for c in found)
             units = [c or [text] for c, text in zip(found, texts, strict=True)]
 
+        checks = []
         # A claim repeated in another sentence reuses the saved verdict but is still charged,
         # because a tool without this cache would pay for it.
-        support, check_tokens, check_seconds, complete = [], 0, 0.0, True
+        support, complete = [], True
         for unit in units:
             verdicts = [self._check(question, statement) for statement in unit]
             good = [v for v in verdicts if v is not None]
             complete &= len(good) == len(verdicts)
-            check_tokens += sum(v["input_tokens"] + v["output_tokens"] for v in good)
-            check_seconds += sum(v["seconds"] for v in good)
+            checks += good
             support.append(
                 prod(_probability(v["margin"], self.settings.temperature) for v in good)
             )
+        check_tokens = sum(
+            v["input_tokens"] - v["shared_tokens"] + v["output_tokens"] for v in checks
+        ) + max((v["shared_tokens"] for v in checks), default=0)
+        check_seconds = sum(v["seconds"] for v in checks) + max(
+            (v["shared_seconds"] for v in checks), default=0.0
+        )
         return Scored(
             tuple(support) if complete else None,
             status,

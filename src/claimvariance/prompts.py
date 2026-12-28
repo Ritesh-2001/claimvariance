@@ -6,10 +6,13 @@ so it cannot quietly correct a claim.
 
 import re
 
+from .sentences import split_sentences
+
 Messages = list[dict[str, str]]
 
 METHODS = ("small", "self_contained", "sentence")
 VERDICTS = ("Yes", "No")
+STATEMENT = "<statement>\n"  # everything before this is shared by a question's checks
 
 _TAGS = "evidence|question|answer|statement|think|tool_call|tool_response"
 _CONTROL = re.compile(rf"<(?=\||/?(?:{_TAGS})\b)", re.IGNORECASE)
@@ -56,11 +59,12 @@ def split_prompt(method: str, sentences: list[str], question: str | None) -> Mes
             "content": (
                 f"{asked}<answer>\n{numbered}\n</answer>\n\n"
                 f"List the claims made in each numbered sentence. {_SPLIT_RULES[method]}\n\n"
-                "Start every line with the number of the sentence the claim comes from, "
-                "like this:\n[1] first claim from sentence 1\n[1] second claim from sentence 1\n"
+                "Put each claim on its own line. Start the line with the number of the sentence it "
+                "comes from, like this:\n[1] first claim from sentence 1\n[1] second claim from sentence 1\n"
                 "[2] first claim from sentence 2\n\n"
-                "Cover every sentence. If a sentence makes no factual claim, such as a greeting or "
-                "a heading, write NONE after its number. Write nothing else."
+                "Cover every sentence, in order. If a sentence makes no factual claim, such as a "
+                "greeting or a heading, write the word NONE in place of a claim. For example, if "
+                "sentence 1 is a greeting, its only line is:\n[1] NONE\n\nWrite nothing else."
             ),
         },
     ]
@@ -70,7 +74,7 @@ def parse_split(reply: str, count: int) -> list[list[str] | None] | None:
     """Claims for each sentence, or None if the reply cannot be read.
 
     Within the list, [] means the model wrote NONE and None means it skipped the sentence.
-    An exact repeat of a claim within a sentence is dropped.
+    Two claims on one line are separated, and an exact repeat within a sentence is dropped.
     """
     found: list[list[str] | None] = [None] * count
     lines = [line.strip() for line in reply.splitlines() if line.strip()]
@@ -78,7 +82,11 @@ def parse_split(reply: str, count: int) -> list[list[str] | None] | None:
         return None
     for line in lines:
         match = _LINE.fullmatch(line)
-        if not match or not 1 <= int(match[1]) <= count:
+        if (
+            not match
+            or not any(c.isalnum() for c in match[2])
+            or not 1 <= int(match[1]) <= count
+        ):
             return None
         index, claim = int(match[1]) - 1, match[2].strip()
         if claim.rstrip(".").upper() == "NONE":
@@ -87,10 +95,11 @@ def parse_split(reply: str, count: int) -> list[list[str] | None] | None:
             found[index] = []
         elif found[index] == []:
             return None
-        elif found[index] is None:
-            found[index] = [claim]
-        elif claim not in found[index]:
-            found[index].append(claim)
+        else:
+            claims = found[index] or []
+            found[index] = claims + [
+                s.text for s in split_sentences(claim) if s.text not in claims
+            ]
     return found
 
 
@@ -115,8 +124,9 @@ def check_prompt(evidence: str, question: str | None, statement: str) -> Message
             "role": "user",
             "content": (
                 f"<evidence>\n{clean(evidence)}\n</evidence>\n\n{asked}"
-                f"<statement>\n{clean(statement)}\n</statement>\n\n"
-                "Does the evidence support the statement?"
+                f"{STATEMENT}{clean(statement)}\n</statement>\n\n"
+                "Does the evidence support the statement? If the statement only greets, introduces "
+                "or labels what follows, answer Yes."
             ),
         },
     ]

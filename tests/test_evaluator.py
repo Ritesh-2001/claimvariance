@@ -37,7 +37,7 @@ class FakeModel:
         if self.fail_checks:
             self.fail_checks -= 1
             raise ModelError("out of memory")
-        return Verdict(self.margin, 0.99, 50, 1, 0.1)
+        return Verdict(self.margin, 0.99, 50, 1, 0.1, 30, 2.0)
 
 
 @pytest.fixture
@@ -62,7 +62,8 @@ def test_scores_by_sentence(store):
         "It closed in 2022.",
         "It sold tea.",
     ]
-    assert (result.claims, result.split_tokens, result.check_tokens) == (3, 120, 4 * 51)
+    assert (result.claims, result.split_tokens, result.check_tokens) == (3, 120, 30 + 4 * 21)
+    assert result.check_seconds == pytest.approx(2.0 + 4 * 0.1)
 
 
 def test_whole_sentences_need_no_split(store):
@@ -170,6 +171,11 @@ def test_saved_records_hold_no_system_name(store):
         ("[1] A.\n\n[2] none.", [["A."], []]),
         ("[2] B.\n[1] A.\n[1] A.\n[1] C.", [["A.", "C."], ["B."]]),
         ("[1] A.", [["A."], None]),
+        (
+            "[1] It opened. It closed.\n[2] It rose 3.5 percent.",
+            [["It opened.", "It closed."], ["It rose 3.5 percent."]],
+        ),
+        ("[1] --", None),
         ("[1] NONE\n[1] A.", None),
         ("[1] A.\n[1] NONE", None),
         ("[0] A.", None),

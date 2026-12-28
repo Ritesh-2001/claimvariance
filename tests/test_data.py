@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from claimvariance.data import duplicate_groups, load_answers, parse_prompt
+from claimvariance.data import duplicate_groups, load_answers, load_pilot, parse_prompt
 from claimvariance.labels import Span, load_spans, unsupported
 from claimvariance.sentences import split_sentences
 
@@ -148,6 +148,36 @@ def test_duplicate_groups_chain():
     assert duplicate_groups(["", "", "hi", "Hi!"]) == [0, 1, 2, 2]
     with pytest.raises(ValueError):
         duplicate_groups(texts, 0)
+
+
+def test_pilot_avoids_study_and_test_prompts(tmp_path):
+    def news(words):
+        return f"Summarize the following news within 9 words:\n{words}\noutput:"
+
+    study = load_answers(write(tmp_path, "messages.csv", messages()))
+    prompts = {
+        "study": QA,
+        "table": "Write an overview.",
+        "held": news("this one is in the test split"),
+        "partial": news("one system never answered this"),
+        "news": news("a bakery closed on friday"),
+        "qa": QA.replace("It opens at nine.", "Bees sleep in the hive at night."),
+    }
+    rows = [
+        {"id": f"{key}-{s}", "source_id": key, "model": s, "response": "Yes.", "labels": ["x"]}
+        | {"split": "test" if key == "held" else "train"}
+        for key in prompts
+        for s in ("beta", "alpha", "other")
+        if (key, s) != ("partial", "beta")
+    ]
+    sources = [{"source_id": key, "prompt": prompt} for key, prompt in prompts.items()]
+    for name, items in (("response", rows), ("source_info", sources)):
+        (tmp_path / f"{name}.jsonl").write_text("".join(json.dumps(i) + "\n" for i in items))
+    chosen = load_pilot(tmp_path, study, 1, ("beta", "alpha"), seed=1)
+    assert sorted(q.id for q in chosen) == ["pilot-news", "pilot-qa"]
+    assert [a.system for a in chosen[0].answers] == ["alpha", "beta"]
+    with pytest.raises(ValueError):
+        load_pilot(tmp_path, study, 2, ("beta", "alpha"), seed=1)
 
 
 def test_loading_answers_never_loads_labels():
