@@ -80,7 +80,7 @@ For example, if a split costs the same as a checking pass, re-splitting wins onc
 
 - **Cost** is input plus output tokens, including retries and fallbacks. Repeat with measured seconds, and plot the result against `r`, because prompt caching and pricing change it.
 - **Part checks:** `2 + b/c` may not be a whole number. Treat it as an average across questions, and also report the whole numbers on either side.
-- **Interval:** 2,000 bootstrap samples of whole questions, recalculating noise and cost each time.
+- **Interval:** leave out one question at a time, recalculate noise and cost, and build a 95% interval on the log ratio (a jackknife with a t quantile). Near-duplicate questions are left out together.
 - **Secondary budget:** repeat at three times one pass.
 
 This is an analysis of noise only. Both options have the same average score, so they share any consistent error and human labels cannot tell them apart.
@@ -101,7 +101,7 @@ This is an analysis of noise only. Both options have the same average score, so 
 4. Compare with one pass on as many questions as possible, repeated splits only, and repeated checks only.
 5. Vary the price of a new question between 0, 1 and 5 times the cost of one pass.
 
-The 200 divisions reuse the same questions, so their spread is not a confidence interval. Intervals resample questions and repeat the whole procedure.
+The 200 divisions reuse the same questions, so their spread is not a confidence interval. Intervals use 2,000 bootstrap samples of questions and repeat the whole procedure.
 
 **Reading probabilities.** Report the cost saved at equal noise when `V` is removed at the price of one check.
 
@@ -111,7 +111,9 @@ The 200 divisions reuse the same questions, so their spread is not a confidence 
 
 - In simulation, the splitting-share interval is about 1 to 3 points wide with 68 questions and six splits, and covers the reference value 94% to 95% of the time. Real data will probably vary more.
 - If the gap varies by 20 points between questions, 68 questions detect a true five-point gap about 54% of the time. Many close pairs will stay unresolved.
-- Before freezing, simulate the primary ratio and its interval, including uneven costs and missed content. Revise the interval method if coverage is poor.
+- The primary analysis was tested on 1,000 invented studies in each of seven scenarios, with uneven costs and missed content. Its interval covered the reference ratio 93.2% to 95.3% of the time. A percentile bootstrap covered slightly less, so we chose the jackknife.
+- No invented study favoured the wrong option. When the true ratio was within about 7% of 1, most studies were unresolved in two of three scenarios.
+- Repeat this simulation with noise and costs like those seen in the pilot before freezing. Run it with `uv run python scripts/simulate_primary.py`.
 
 ## 7. Safeguards
 

@@ -6,7 +6,7 @@ Many factuality evaluators split an answer into claims and check each one. Both 
 
 ## Current status
 
-Pre-inference. The statistical package estimates nested variance, plans balanced designs and replays one held-out system pair. Tests and simulations use invented data. The evaluator and the primary analysis are not built yet. There are no benchmark results.
+Pre-inference. The statistical package estimates nested variance, runs the primary analysis, plans balanced designs and replays one held-out system pair. Tests and simulations use invented data. The evaluator is not built yet. There are no benchmark results.
 
 ## Start here
 
@@ -18,7 +18,7 @@ With the existing Python 3.12 environment, run the offline checks below.
 
 ~~~sh
 uv run --offline --locked pytest -q
-uv run --offline --locked python scripts/precision.py
+uv run --offline --locked python scripts/simulate_primary.py
 ~~~
 
 [RAGTruth++](https://huggingface.co/datasets/blue-guardrails/ragtruth-plus-plus) stays outside Git. No dataset or model is needed for these checks. Confirm data terms and select a code licence before public release.

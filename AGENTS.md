@@ -6,7 +6,7 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 - Stage: building (design written, evaluator not started, no results)
 - Primary question: re-split or re-check at equal cost, once all 68 questions are used
 - Now: week 1 of docs/PLAN.md, literature checks and offline loader
-- Next: prompts, primary analysis code, pilot. No model runs until explicitly authorized
+- Next: prompts, pilot. No model runs until explicitly authorized
 
 ## Stack
 - Python 3.12 via uv, numpy. MLX-LM will be added with the evaluator.
@@ -16,14 +16,17 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 - Setup: `uv sync --locked --offline`
 - Test: `uv run pytest -q`
 - Lint/format: `uv run ruff check . && uv run ruff format --check .`
-- Design simulation: `uv run python scripts/simulate_design.py`
+- Primary analysis simulation: `uv run python scripts/simulate_primary.py`
+- Split share simulation: `uv run python scripts/simulate_design.py`
 
 ## Layout
 - `src/claimvariance/components.py`: split and check variance, bootstrap interval
 - `src/claimvariance/allocation.py`: variance, cost and best design for a budget
+- `src/claimvariance/primary.py`: re-split versus re-check ratio, interval and verdict
 - `src/claimvariance/replay.py`: held-out paired replay with independent split halves
 - `scripts/precision.py`: assumed gap sensitivity
-- `scripts/simulate_design.py`: checks the analysis on invented data
+- `scripts/simulate_primary.py`: checks the primary analysis on invented studies
+- `scripts/simulate_design.py`: checks the split share on invented data
 - `experiments/configs/design.toml`: draft settings, not read by code yet
 - `docs/`: proposal, literature review, methodology, work plan, runbook, references
 

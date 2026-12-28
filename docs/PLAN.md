@@ -5,7 +5,7 @@ Times are part-time estimates until the pilot is done. **The first full result i
 | Week | Work | Finished when |
 | --- | --- | --- |
 | **1** | Finish the literature checks. Build the loader, sentence rules, prompts and saved runs | Tests pass on invented examples, including bad IDs, empty claims and failed calls |
-| **2** | Pilot on 10 training prompts. Add and simulate the primary analysis | The pilot questions below are answered |
+| **2** | Pilot on 10 training prompts. Repeat the primary simulation with pilot-like settings | The pilot questions below are answered |
 | **3** | Freeze the protocol and start the main run | Hashes are recorded and the run is approved |
 | **4** | Finish the runs, then compute the primary result | Every planned call is complete or logged as failed |
 | **5 to 6** | Human agreement, claim size, budget test and wording study | An independent recalculation matches |
@@ -41,5 +41,6 @@ Times are part-time estimates until the pilot is done. **The first full result i
 - **28 December 2026:** Drop the test of whether splitting exceeds half of the noise. The cutoff was arbitrary.
 - **28 December 2026:** Make re-splitting versus re-checking at equal cost the primary question. This replaces a comparison of probability and sampled verdicts, whose direction follows from theory.
 - **28 December 2026:** Record technical failures as missing instead of unsupported.
+- **28 December 2026:** Use a jackknife interval for the primary ratio. It covered better than a percentile bootstrap on invented data.
 
 No study question had been run and no human scores by system had been computed when these decisions were made. For later changes, record the date, reason, whether results had been seen and which hashes changed.
