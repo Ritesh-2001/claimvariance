@@ -15,8 +15,8 @@ So far we have seen only the structure, total label counts, a few example spans 
 ## 2. Evaluator
 
 1. **Cut into sentences** with fixed rules. This gives 2,305 sentences, a median of 5 per answer. We checked the rules on the study answers without looking at their labels.
-2. **Split.** The model sees the whole answer with numbered sentences and lists the claims in each.
-3. **Check.** The model sees the evidence and one claim, and replies with one token: supported or unsupported.
+2. **Split.** The model sees the question and the whole answer with numbered sentences, and lists the claims in each. It does not see the evidence, so it cannot quietly correct a claim.
+3. **Check.** The model sees the evidence and one claim, and replies with one token: Yes or No. Greetings and headings make no claim, so the checker is told to answer Yes.
 4. **Score.** A sentence passes if all its claims pass. The answer's score is the share of sentences that pass.
 
 | Method | Unit checked |
@@ -29,7 +29,7 @@ Scoring by sentence gives every method and the human labels the same unit. Metho
 
 **Missed content.** If a sentence yields no claims, or is marked as having nothing to check, we check the original sentence and count that cost. We report how often this happens.
 
-**Technical failures.** Retry an unreadable split once with a new logged seed, then check the original sentences instead. Retry a failed check once. If it still fails, mark the score as **missing, not unsupported**. Leave that question out of the primary analysis for all systems, and report how results change if missing checks all pass or all fail. Stop and fix the evaluator if more than 5% of questions are affected.
+**Technical failures.** Retry an unreadable or cut-off split once with a new logged seed, then check the original sentences instead. Retry a call that crashes once. If it still fails, mark the score as **missing, not unsupported**. Leave that question out of the primary analysis for all systems, and report how results change if missing checks all pass or all fail. Stop and fix the evaluator if more than 5% of questions are affected.
 
 ## 3. Measuring noise
 
@@ -78,7 +78,7 @@ D / V  >  r / (2 + r),   where r = b / c
 
 For example, if a split costs the same as a checking pass, re-splitting wins once splitting noise exceeds a third of checking noise.
 
-- **Cost** is input plus output tokens, including retries and fallbacks. Repeat with measured seconds, and plot the result against `r`, because prompt caching and pricing change it.
+- **Cost** is input plus output tokens, including retries and fallbacks. **This rule is under review**, see the open decision in the [work plan](PLAN.md#open-decision-how-to-charge-for-checking). Repeat with measured seconds, and plot the result against `r`, because prompt caching and pricing change it.
 - **Part checks:** `2 + b/c` may not be a whole number. Treat it as an average across questions, and also report the whole numbers on either side.
 - **Interval:** leave out one question at a time, recalculate noise and cost, and build a 95% interval on the log ratio (a jackknife with a t quantile). Near-duplicate questions are left out together.
 - **Secondary budget:** repeat at three times one pass.

@@ -6,7 +6,7 @@ Many factuality evaluators split an answer into claims and check each one. Both 
 
 ## Current status
 
-Pre-inference. The package loads the data without its labels, cuts answers into sentences, estimates nested variance and runs the primary analysis. Tests and simulations use invented data. The evaluator is not built yet. There are no benchmark results.
+Pre-inference. The package loads the data without its labels, cuts answers into sentences, splits and checks claims, and runs the primary analysis. Tests and simulations use invented data. The evaluator has only been run with a fake model. There are no benchmark results.
 
 ## Start here
 

@@ -18,6 +18,18 @@ Times are part-time estimates until the pilot is done. **The first full result i
 - **Do more than 5% of splits fail to parse?** Fix the prompt and repeat the pilot.
 - **Would the main run take over 40 hours?** Drop to four splits before cutting questions.
 
+## Open decision: how to charge for checking
+
+Every check needs the evidence, so the answer depends on whether each check pays to read it again. These are rough estimates from the study's prompt lengths, assuming 2.5 claims per sentence. No model was run.
+
+| Cost rule | Split cost ÷ check cost | Re-splitting wins if splitting noise ÷ checking noise is above |
+| --- | --- | --- |
+| Tokens, evidence read again for every claim (current) | 0.06 | 0.03 |
+| Tokens, evidence read once per checking pass | 0.50 | 0.20 |
+| Assumed local speed, evidence read once | 3.4 | 0.63 |
+
+Under the current rule re-splitting would win almost automatically, so the primary question would test very little. **Proposed:** charge for the evidence once per checking pass, report measured time as a second result, and show the outcome across all cost ratios. Decide before the freeze.
+
 ## Main risks
 
 | Risk | Response |
