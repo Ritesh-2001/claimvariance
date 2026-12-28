@@ -1,4 +1,6 @@
+import importlib.util
 import json
+import sys
 
 import pytest
 
@@ -70,3 +72,35 @@ def test_run_saves_rows_without_system_names_and_resumes(tmp_path):
     run(second, questions, Settings(splits=2), tmp_path, lines.append)
     assert first.calls > 0 == second.calls
     assert (tmp_path / "scores.jsonl").read_text() == saved
+
+
+def test_rehearsal_from_run_to_analysis(tmp_path, monkeypatch, capsys):
+    """Invented questions go through the runner and the real analysis script."""
+
+    class Varied(Model):
+        def generate(self, messages, *, seed, **_):
+            claims = "- It opened.\n" + "- It closed.\n" * (seed % 2)
+            return Reply("S1:\n" + claims, True, 10, 5, 0.1)
+
+    questions = [
+        Question(
+            f"q{i}", "qa", None, f"E{i}.", tuple(Answer(f"{i}{s}", s, "Yes.") for s in "ab")
+        )
+        for i in range(12)
+    ]
+    path = ROOT / "scripts/analyze_primary.py"
+    spec = importlib.util.spec_from_file_location("analyze_primary", path)
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    monkeypatch.setattr(script, "verify", lambda: {"model": "fake"})
+    monkeypatch.setattr(script, "verify_data", lambda folder: None)
+    monkeypatch.setattr(script, "load_answers", lambda folder: questions)
+    monkeypatch.setattr(sys, "argv", ["analyze", "--run", str(tmp_path)])
+
+    run(Varied(), questions[:11], Settings(), tmp_path, lambda line: None)
+    with pytest.raises(SystemExit, match="not complete"):
+        script.main()
+    run(Varied(), questions, Settings(), tmp_path, lambda line: None)
+    script.main()
+    shown = capsys.readouterr().out
+    assert shown.count("less noise:") == 4 and "WARNING" not in shown

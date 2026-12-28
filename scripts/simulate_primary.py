@@ -9,20 +9,30 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from claimvariance.primary import analyze, noise_ratio
+from claimvariance.primary import MARGIN, analyze, noise_ratio
 
-STUDIES = 1000
-# Average support (log odds), splitting strength, unevenness, split cost over check cost.
+STUDIES = 2000
+# Limits set before looking at the output of this version.
+MIN_COVERAGE, MAX_FALSE = 0.925, 0.05
+PILOT = (0.8, 0.9, 0.7)  # reproduces the second pilot's noise
+# Average support (log odds), splitting strength and unevenness between questions. Then the
+# cost of a split over a check, or "=x" to choose the cost that makes the true ratio x.
 SCENARIOS = (
-    (1.5, 0.6, 0.3, 1.0),
-    (1.5, 1.2, 0.3, 1.0),
-    (1.5, 1.5, 0.3, 1.0),
-    (1.5, 1.5, 0.8, 1.0),
-    (1.5, 2.5, 0.8, 1.0),
-    (1.5, 1.5, 0.8, 0.2),
-    (1.5, 1.5, 0.8, 3.0),
-    (0.8, 0.9, 0.7, 0.46),  # like the second pilot, cost in tokens
-    (0.8, 0.9, 0.7, 6.2),  # like the second pilot, cost in seconds
+    ((1.5, 0.6, 0.3), 1.0, ""),
+    ((1.5, 1.2, 0.3), 1.0, ""),
+    ((1.5, 1.5, 0.3), 1.0, ""),
+    ((1.5, 1.5, 0.8), 1.0, ""),
+    ((1.5, 2.5, 0.8), 1.0, ""),
+    ((1.5, 1.5, 0.8), 0.2, ""),
+    ((1.5, 1.5, 0.8), 3.0, ""),
+    (PILOT, 0.46, "pilot, tokens"),
+    (PILOT, 6.2, "pilot, seconds"),
+    (PILOT, "=1", "exactly equal"),
+    (PILOT, f"={MARGIN}", "on the lower margin"),
+    (PILOT, f"={1 / MARGIN}", "on the upper margin"),
+    (PILOT, "=0.93", "just inside the margin"),
+    (PILOT, "=0.87", "just outside the margin"),
+    (PILOT, 0.46, "pilot, 3 noisiest questions missing"),
 )
 
 
@@ -40,41 +50,66 @@ def simulate(n, level, strength, uneven, price, rng):
     return mean, check_var, price * cost, cost * np.exp(rng.normal(0, 0.2, mean.shape))
 
 
-def reference(scenario, rng, batches=10):
-    """Large-sample ratio, in batches to limit memory."""
+def reference(shape, price, rng, batches=20):
+    """Large-sample ratio and split price, in batches to limit memory."""
     total = np.zeros(4)
     for _ in range(batches):
-        mean, check, b, c = simulate(10000, *scenario, rng)
+        mean, check, b, c = simulate(10000, *shape, 1.0, rng)
         total += [mean.var(-1, ddof=1).mean(), check.mean(), b.mean(), c.mean()]
-    return float(noise_ratio(total[0], total[1], total[2] / total[3]))
+    split, check, unit = total[0], total[1], total[2] / total[3]
+    if isinstance(price, str):
+        target, low, high = float(price[1:]), 0.0, 50.0
+        for _ in range(60):  # the ratio rises with the price, so bisect
+            price = (low + high) / 2
+            above = noise_ratio(split, check, price * unit) > target
+            low, high = (low, price) if above else (price, high)
+        return target, price
+    return float(noise_ratio(split, check, price * unit)), price
 
 
 def run(index):
-    scenario = SCENARIOS[index]
-    truth = reference(scenario, np.random.default_rng([99, index]))
+    shape, price, note = SCENARIOS[index]
+    truth, price = reference(shape, price, np.random.default_rng([99, index]))
     rng = np.random.default_rng([20261228, index])
-    results = [analyze(*simulate(68, *scenario, rng)) for _ in range(STUDIES)]
-    covered = np.mean([r.low <= truth <= r.high for r in results])
-    right = "re-split" if truth < 1 else "re-check"
-    verdicts = [r.verdict for r in results]
-    correct, similar = verdicts.count(right), verdicts.count("similar")
-    unresolved = verdicts.count("unresolved")
-    wrong = STUDIES - correct - similar - unresolved
+    results = []
+    for _ in range(STUDIES):
+        data = simulate(68, *shape, price, rng)
+        if "missing" in note:
+            noise = data[0].var(-1, ddof=1).mean(1) + data[1].mean((1, 2))
+            data[0][np.argsort(noise)[-3:]] = np.nan
+        results.append(analyze(*data))
+
+    def share(test):
+        return sum(map(test, results)) / STUDIES
+
+    right = "re-split" if truth < 1 else "re-check" if truth > 1 else None
+    inside = MARGIN < truth < 1 / MARGIN
+    covered = share(lambda r: r.low <= truth <= r.high)
+    wrong_way = share(lambda r: r.direction not in (right, "unresolved"))
+    wrong_size = share(lambda r: r.size() == ("meaningful" if inside else "similar"))
+    if truth in (MARGIN, 1 / MARGIN):  # on the line, either firm answer is a mistake
+        wrong_size = share(lambda r: r.size() != "unresolved")
+    passed = covered >= MIN_COVERAGE and max(wrong_way, wrong_size) <= MAX_FALSE
     return (
-        f"| {' | '.join(map(str, scenario))} | {truth:.3f} "
+        f"| {', '.join(map(str, shape))} | {price:.2f} | {note} | {truth:.3f} "
         f"| {np.mean([r.ratio for r in results]):.3f} | {covered:.1%} "
         f"| {np.mean([r.high - r.low for r in results]):.3f} "
-        f"| {correct / STUDIES:.1%} | {similar / STUDIES:.1%} | {unresolved / STUDIES:.1%} | {wrong / STUDIES:.1%} |"
+        f"| {share(lambda r: r.direction == right):.1%} | {wrong_way:.1%} "
+        f"| {share(lambda r: r.size() == 'similar'):.1%} "
+        f"| {share(lambda r: r.size() == 'meaningful'):.1%} | {wrong_size:.1%} "
+        f"| {'yes' if passed else 'NO'} |"
     )
 
 
 def main():
     print(
-        "| Support | Split strength | Unevenness | Cost ratio | Reference | Mean estimate | Coverage "
-        "| Mean width | Correct | Similar | Unresolved | Wrong |\n" + "| --- " * 12 + "|"
+        "| Setting | Split price | Note | True ratio | Mean estimate | Coverage | Mean width "
+        "| Right direction | Wrong direction | Similar | Meaningful | Wrong size | Within limits "
+        "|\n" + "| --- " * 13 + "|"
     )
-    with ProcessPoolExecutor(max_workers=4) as pool:
+    with ProcessPoolExecutor(max_workers=6) as pool:
         print("\n".join(pool.map(run, range(len(SCENARIOS)))))
+    print(f"\n{STUDIES} studies per row. Coverage near 95% is known to about ±1 point.")
 
 
 if __name__ == "__main__":

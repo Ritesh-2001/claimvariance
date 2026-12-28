@@ -1,19 +1,28 @@
 """Primary analysis: is re-splitting or re-checking the better use of an equal budget?"""
 
 from dataclasses import dataclass
-from math import ceil, exp, floor, sqrt
+from math import exp, sqrt
 from statistics import NormalDist
 
 import numpy as np
 
 MAX_MISSING = 0.05
 MIN_GROUPS = 10
-SIMILAR = 0.9  # an interval inside 0.9 to 1/0.9 counts as no meaningful difference
+BUDGET = 2
+MARGIN = 0.9  # a variance ratio of 0.9 is about 5% less standard error
+MARGINS = (0.95, MARGIN, 0.85)  # the others are reported for sensitivity
+# Role, splitting method, cost unit and budget. The first is the primary analysis.
+ANALYSES = (
+    ("primary", "small", "tokens", BUDGET),
+    ("secondary", "small", "seconds", BUDGET),
+    ("secondary", "small", "tokens", 3),
+    ("secondary", "self_contained", "tokens", BUDGET),
+)
 
 
 @dataclass(frozen=True)
 class PrimaryResult:
-    """ratio is re-split noise over re-check noise. Below 1 favours re-splitting."""
+    """ratio is re-split variance over re-check variance. Below 1 favours re-splitting."""
 
     ratio: float
     low: float
@@ -21,33 +30,42 @@ class PrimaryResult:
     split_noise: float
     check_noise: float
     cost_ratio: float
-    checks: float
-    ratio_fewer_checks: float
-    ratio_more_checks: float
+    checks: float  # average checks per question when re-checking
+    ratio_continuous: float  # if a fraction of a check could be bought, for reference
     questions: int
     dropped: int
 
     @property
-    def verdict(self) -> str:
+    def direction(self) -> str:
+        """Which option has less noise, however small the difference."""
         if self.high < 1:
             return "re-split"
-        if self.low > 1:
-            return "re-check"
-        return "similar" if self.low > SIMILAR and self.high < 1 / SIMILAR else "unresolved"
+        return "re-check" if self.low > 1 else "unresolved"
+
+    def size(self, margin: float = MARGIN) -> str:
+        """Whether the difference matters in practice: similar, meaningful or unresolved."""
+        if not 0 < margin < 1:
+            raise ValueError("margin must be between 0 and 1")
+        if margin < self.low and self.high < 1 / margin:
+            return "similar"
+        return "meaningful" if self.high < margin or self.low > 1 / margin else "unresolved"
 
 
-def noise_ratio(split, check, cost_ratio, budget: int = 2, checks=None):
-    """Re-split noise over re-check noise once every question is used.
+def noise_ratio(split, check, cost_ratio, budget: int = BUDGET, *, continuous: bool = False):
+    """Re-split variance over re-check variance once every question is used.
 
     budget counts full passes of one split plus one check, so re-splitting buys that many
-    splits. cost_ratio is the cost of a split over the cost of a checking pass. By default
-    re-checking spends exactly the same amount, which may be a fractional number of checks.
+    splits. cost_ratio is the cost of a split over the cost of a checking pass. Re-checking
+    spends the same on average. When that is not a whole number of checks, questions are
+    randomly given the number below or above it, the same for both systems.
     """
     if isinstance(budget, bool) or not isinstance(budget, int) or budget < 2:
         raise ValueError("budget must be a whole number of at least two passes")
-    if checks is None:
-        checks = budget + (budget - 1) * np.asarray(cost_ratio, float)
-    return (split + check) / budget / (split + check / checks)
+    checks = budget + (budget - 1) * np.asarray(cost_ratio, float)
+    below = np.floor(checks)
+    extra = checks - below
+    share = 1 / checks if continuous else (1 - extra) / below + extra / (below + 1)
+    return (split + check) / budget / (split + check * share)
 
 
 def _t_quantile(df: int) -> float:
@@ -66,7 +84,7 @@ def analyze(
     check_cost: np.ndarray,
     *,
     groups: np.ndarray | None = None,
-    budget: int = 2,
+    budget: int = BUDGET,
 ) -> PrimaryResult:
     """Compare both options from arrays shaped (question, system, split).
 
@@ -131,8 +149,7 @@ def analyze(
         check_noise=float(check),
         cost_ratio=float(price),
         checks=float(checks),
-        ratio_fewer_checks=float(noise_ratio(split, check, price, budget, floor(checks))),
-        ratio_more_checks=float(noise_ratio(split, check, price, budget, ceil(checks))),
+        ratio_continuous=float(noise_ratio(split, check, price, budget, continuous=True)),
         questions=int(keep.sum()),
         dropped=dropped,
     )

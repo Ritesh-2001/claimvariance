@@ -7,7 +7,7 @@ from pathlib import Path
 
 from claimvariance.data import load_answers
 from claimvariance.evaluator import Evaluator, panel
-from claimvariance.primary import analyze
+from claimvariance.primary import ANALYSES, MARGINS, analyze
 from claimvariance.protocol import verify, verify_data
 from claimvariance.store import RunStore
 
@@ -40,15 +40,17 @@ def main():
     questions = load_answers(args.data)
     with RunStore(calls) as store:
         evaluator = Evaluator(SavedOnly(lock["model"]), store)
-        settings = (
-            ("PRIMARY", "small", "tokens", 2),
-            ("secondary", "small", "seconds", 2),
-            ("secondary", "small", "tokens", 3),
-            ("secondary", "self_contained", "tokens", 2),
-        )
-        for role, method, unit, budget in settings:
+        for role, method, unit, budget in ANALYSES:
             result = analyze(*panel(evaluator, questions, method, unit), budget=budget)
-            print(f"{role}: {method}, cost in {unit}, budget {budget}: {result.verdict}")
+            print(f"\n{role}: {method}, cost in {unit}, budget {budget}")
+            print(f"  less noise: {result.direction}")
+            sizes = ", ".join(f"{m} {result.size(m)}" for m in MARGINS)
+            print(f"  size of the difference by margin: {sizes}")
+            if result.dropped:
+                print(
+                    f"  WARNING: {result.dropped} questions are missing. If they were the "
+                    "noisiest, this interval is too narrow. See docs/METHODOLOGY.md."
+                )
             print(json.dumps(asdict(result), indent=2))
 
 

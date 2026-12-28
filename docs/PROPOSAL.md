@@ -1,6 +1,6 @@
 # ClaimVariance: Where Should an LLM Evaluator Spend Its Next Call?
 
-**Research proposal, draft before the pilot.** There are no benchmark results yet.
+**Research proposal.** The [pilot](PILOT.md) is done. There are no benchmark results yet.
 
 ## Why this matters
 
@@ -17,7 +17,7 @@ We compare two ways to spend twice the cost of one full pass on 68 questions, us
 - **Re-split:** split each answer twice and check each set of claims once.
 - **Re-check:** split each answer once and spend the rest on repeated checks.
 
-The result is the ratio of their noise, with a 95% interval. Below 1 favours re-splitting, above 1 favours re-checking, and an interval that includes 1 is unresolved. The answer depends on how noisy and how costly each step is, so it cannot be known before measuring.
+The result is the ratio of their noise, with a 95% interval. Below 1 favours re-splitting, above 1 favours re-checking, and an interval that includes 1 leaves the direction unresolved. We report separately whether the difference is large enough to matter. The answer depends on how noisy and how costly each step is, so it cannot be known before measuring.
 
 ## Secondary questions
 
@@ -40,7 +40,8 @@ Prompt wording, temperature and a second checker are exploratory.
 
 - **Re-splitting wins:** tools that fix one set of claims and repeat only the checks spend their budget poorly.
 - **Re-checking wins:** claims can be saved and reused, and effort belongs in the checker.
-- **Unresolved:** the choice matters little for this evaluator.
+- **Similar:** the choice matters little for this evaluator.
+- **Unresolved:** 68 questions are too few to tell, and the noise estimates show how many would be needed.
 - **Human disagreement is much larger than the noise:** repeats are the wrong fix, and the evaluator itself needs work.
 
 ## What may be new

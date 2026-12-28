@@ -3,7 +3,7 @@
 Study of how much claim splitting and claim checking each add to the noise in LLM factuality scores.
 
 ## Status
-- Stage: building (design written, evaluator not started, no results)
+- Stage: ready to freeze (evaluator and primary analysis done, no benchmark results)
 - Primary question: re-split or re-check at equal cost, once all 68 questions are used
 - Done: primary analysis, data loader, sentence rules, draft prompts, evaluator and saved runs (tested with a fake model)
 - Done: pilot passed, see docs/PILOT.md
@@ -25,7 +25,7 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 ## Layout
 - `src/claimvariance/data.py`: answers without labels, prompt parsing, near-duplicate groups
 - `src/claimvariance/sentences.py`: fixed sentence rules
-- `src/claimvariance/prompts.py`: draft split and check prompts, reply parsing
+- `src/claimvariance/prompts.py`: split and check prompts, reply parsing
 - `src/claimvariance/evaluator.py`: split, check and score, plus the panel for primary.py
 - `src/claimvariance/mlx_model.py`: local Qwen through MLX, reads the evidence once per question
 - `src/claimvariance/runner.py`: scores all questions, resumable
@@ -34,13 +34,14 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 - `src/claimvariance/labels.py`: human labels. Never import it from inference code
 - `src/claimvariance/components.py`: split and check variance, bootstrap interval
 - `src/claimvariance/allocation.py`: variance, cost and best design for a budget
-- `src/claimvariance/primary.py`: re-split versus re-check ratio, interval and verdict
+- `src/claimvariance/primary.py`: re-split versus re-check ratio, interval, direction and size
 - `src/claimvariance/replay.py`: held-out paired replay with independent split halves
+- `scripts/audit_sampling.py`, `scripts/audit_placement.py`: pilot checks on probabilities and claim placement
 - `scripts/precision.py`: assumed gap sensitivity
 - `scripts/check_data.py`: verifies the local dataset, prints no labels by system
 - `scripts/simulate_primary.py`: checks the primary analysis on invented studies
 - `scripts/simulate_design.py`: checks the split share on invented data
-- `experiments/configs/design.toml`: draft settings, not read by code yet
+- `experiments/configs/design.toml`: study settings, tests/test_config.py checks them against the code
 - `docs/`: proposal, literature review, methodology, work plan, runbook, references
 
 ## Data
@@ -67,4 +68,4 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 ## Analysis boundaries
 - Use explicit checker modes and observed repeat limits. Never price cached random draws as actual MLX time.
 - Log actual and modelled costs separately. Preserve signed estimates and flag undefined intervals.
-- Keep experiments/configs/design.toml provisional until pilot review. Keep all data and run artifacts outside Git.
+- Keep all data and run artifacts outside Git.

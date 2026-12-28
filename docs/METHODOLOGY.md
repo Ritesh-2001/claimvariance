@@ -1,13 +1,13 @@
 # Methodology
 
-**Draft before the pilot.** The [planning values](../experiments/configs/design.toml) are provisional. Everything here is frozen before the model sees a study question.
+**Revised after the [pilot](PILOT.md), not frozen yet.** The [settings file](../experiments/configs/design.toml) is tested against the code. Sections 1 to 4 are frozen before the model sees a study question. The secondary analyses in section 5 that use human labels or the budget planner get their own lock before any label is opened.
 
 ## 1. Data
 
 The study uses RAGTruth++: 68 prompts (39 question answering, 29 summaries), each answered by the same six models. That gives 408 answers, 15 paired system comparisons and 865 human-marked unsupported spans. The six are GPT-4, GPT-3.5, Mistral 7B and Llama 2 at 7B, 13B and 70B.
 
 - `scripts/check_data.py` checks IDs, span positions, duplicates and pairing. The local copy passes, and no two prompts have near-duplicate evidence.
-- Pilot on ten original RAGTruth training prompts, after approval to download them. Block any that overlap with the study prompts.
+- The pilot used ten original RAGTruth training prompts. None overlap with the study prompts.
 - Keep human labels and system names out of model inputs, and keep labels sealed until all planned runs finish.
 
 So far we have seen only the structure, total label counts, a few example spans and some unlabelled answer text.
@@ -29,7 +29,7 @@ Scoring by sentence gives every method and the human labels the same unit. Metho
 
 **Missed content.** If a sentence yields no claims, or is marked as having nothing to check, we check the original sentence and count that cost. We report how often this happens.
 
-**Technical failures.** Retry an unreadable or cut-off split once with a new logged seed, then check the original sentences instead. Retry a call that crashes once. If it still fails, mark the score as **missing, not unsupported**. Leave that question out of the primary analysis for all systems, and report how results change if missing checks all pass or all fail. Stop and fix the evaluator if more than 5% of questions are affected.
+**Technical failures.** Retry an unreadable or cut-off split once with a new logged seed, then check the original sentences instead. Retry a call that crashes once. If it still fails, mark the score as **missing, not unsupported**. Leave that question out of the primary analysis for all systems, and state how many are missing beside the result. Stop and fix the evaluator if more than 5% of questions are affected.
 
 ## 3. Measuring noise
 
@@ -42,7 +42,7 @@ mean score     = sum of q / S
 checking noise = sum of q(1 − q) / S²
 ```
 
-The pilot tests this against real sampled verdicts. It applies only to one-token verdicts. A checker that writes out reasoning needs real repeats.
+The pilot checked this against real sampled verdicts. It applies only to one-token verdicts. A checker that writes out reasoning needs real repeats.
 
 For a pair of systems, with noise summed over both:
 
@@ -66,11 +66,13 @@ Use all 68 questions and small claims. The budget is twice the cost of one split
 | Option | Splits | Checks per split | Noise per question |
 | --- | --- | --- | --- |
 | Re-split | 2 | 1 | (D + V) / 2 |
-| Re-check | 1 | 2 + b/c | D + V / (2 + b/c) |
+| Re-check | 1 | 2 + b/c on average | D + V × average of 1/checks |
 
-**Result:** re-split noise divided by re-check noise, using D and V averaged equally over the 15 system pairs.
+**Whole checks.** Nobody can run 2.46 checks. When `2 + b/c` is not whole, questions are randomly given the number below or above it, the same for both systems, so the expected cost is equal. At 2.46, 54% of questions get two checks and 46% get three. This gives slightly more noise than dividing `V` by 2.46, which we report only for reference.
 
-**Decision rule implied by the formulas:** re-splitting wins when
+**Result:** the ratio of variances, re-split over re-check, using D and V averaged equally over the 15 system pairs.
+
+**Rule of thumb,** exact when `2 + b/c` is whole: re-splitting wins when
 
 ```text
 D / V  >  r / (2 + r),   where r = b / c
@@ -79,8 +81,9 @@ D / V  >  r / (2 + r),   where r = b / c
 For example, if a split costs the same as a checking pass, re-splitting wins once splitting noise exceeds a third of checking noise.
 
 - **Cost** is input plus output tokens, including retries and fallbacks. A checking pass pays for the evidence once, because a tool can keep it in memory, plus the rest of each check. Repeat with measured seconds, and plot the result against `r`, because prompt caching and pricing change it.
-- **Verdict:** re-split if the interval is below 1, re-check if it is above 1, similar if it lies between 0.90 and 1.11 and includes 1, and otherwise unresolved. The 10% margin was chosen after the pilot and before any study question was run.
-- **Part checks:** `2 + b/c` may not be a whole number. Treat it as an average across questions, and also report the whole numbers on either side.
+- **Direction:** re-splitting has less noise if the interval is below 1, and re-checking if it is above 1. Otherwise unresolved.
+- **Size,** reported separately: similar if the whole interval lies between 0.90 and 1.11, meaningful if it lies wholly outside, and otherwise unresolved. So 0.94 to 0.99 means re-splitting is better, but by too little to matter.
+- **Margin:** a variance ratio of 0.90 is about 5% less standard error, or about a tenth fewer passes for the same precision. We treat less than that as not worth changing a design for. It was chosen after the pilot and before any study question was run. We also report margins of 0.95 and 0.85.
 - **Interval:** leave out one question at a time, recalculate noise and cost, and build a 95% interval on the log ratio (a jackknife with a t quantile). Near-duplicate questions are left out together.
 - **Secondary budget:** repeat at three times one pass.
 
@@ -112,8 +115,11 @@ The 200 divisions reuse the same questions, so their spread is not a confidence 
 
 - In simulation, the splitting-share interval is about 1 to 3 points wide with 68 questions and six splits, and covers the reference value 94% to 95% of the time. Real data will probably vary more.
 - If the gap varies by 20 points between questions, 68 questions detect a true five-point gap about 54% of the time. Many close pairs will stay unresolved.
-- The primary analysis was tested on 1,000 invented studies in each of nine scenarios, with uneven costs and missed content. Two of them copy the noise and costs of the [pilot](PILOT.md). Its interval covered the reference ratio 93.2% to 95.3% of the time. A percentile bootstrap covered slightly less, so we chose the jackknife.
-- At most 0.1% of invented studies favoured the wrong option. With pilot-like noise and token costs, 6% were unresolved. With pilot-like time costs, none were. Run it with `uv run python scripts/simulate_primary.py`.
+- The primary analysis was tested on 2,000 invented studies in each of 15 scenarios. Some copy the pilot's noise and costs, and some sit exactly on a decision boundary. Run it with `uv run python scripts/simulate_primary.py`.
+- **With no missing questions,** the interval covered the true ratio 93.1% to 95.8% of the time. A percentile bootstrap covered slightly less in an earlier version, so we chose the jackknife.
+- **Pilot-like noise, cost in tokens** (true ratio 0.94): 72% of studies found the right direction, 48% called the difference similar, and none were wrong on either.
+- **Exactly on a boundary,** a firm answer was wrong 5.6% to 5.9% of the time. We had set a 5% limit before running this, so those three rows miss it. A 95% interval is expected to be wrong about 5% of the time there, and the limit left no room for simulation error. We kept the limit and the method.
+- **Missing questions are a real weakness.** When the three noisiest questions were removed, coverage fell to 82%. The 5% missing rule does not protect against this. The pilot had no crashes. If any question is missing in the main run, the analysis prints a warning and we treat the interval as too narrow.
 
 ## 7. Safeguards
 

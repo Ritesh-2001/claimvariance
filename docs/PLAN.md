@@ -6,9 +6,9 @@ Times are part-time estimates until the pilot is done. **The first full result i
 | --- | --- | --- |
 | **1** | Finish the literature checks. Build the loader, sentence rules, prompts and saved runs | Tests pass on invented examples, including bad IDs, empty claims and failed calls |
 | **2** | Pilot on 10 training prompts. Repeat the primary simulation with pilot-like settings | The pilot questions below are answered |
-| **3** | Freeze the protocol and start the main run | Hashes are recorded and the run is approved |
+| **3** | Freeze the evaluator and primary analysis, then start the main run | Hashes are recorded and the run is approved |
 | **4** | Finish the runs, then compute the primary result | Every planned call is complete or logged as failed |
-| **5 to 6** | Human agreement, claim size, budget test and wording study | An independent recalculation matches |
+| **5 to 6** | Lock the secondary analyses, then human agreement, claim size, budget test and wording study | An independent recalculation matches |
 | **7 to 8** | Hand review, report, figures and reproduction guide | A clean offline rerun gives the same results |
 
 ## Pilot questions
@@ -58,5 +58,8 @@ Under the first rule re-splitting would win almost automatically. We report meas
 - **28 December 2026:** First pilot: 13% of splits were unreadable at the first try, and about 1 claim in 10 landed on the wrong sentence in answers with numbered lists. The split prompt now groups claims under each sentence and hides list numbers. Repeating the pilot.
 - **28 December 2026:** The second pilot passed every limit, see the [pilot report](PILOT.md). Add a "similar" verdict with a 10% margin, chosen from pilot-like simulations. No study question had been run.
 - **28 December 2026:** Use a jackknife interval for the primary ratio. It covered better than a percentile bootstrap on invented data.
+- **28 December 2026:** Changes after a pre-freeze review, with no study question run: buy whole numbers of checks at equal expected cost, replace the single verdict from earlier today with separate direction and size, and report margins of 0.95 and 0.85 beside 0.90.
+- **28 December 2026:** Drop the plan to recalculate with missing checks all passing or all failing. It cannot show the splitting noise a failed question would have had. Warn about any missing question instead.
+- **28 December 2026:** Lock the human-label and budget-planner analyses separately, before any label is opened. The wording study is exploratory, is not part of the main run, and comes after the primary result.
 
 No study question had been run and no human scores by system had been computed when these decisions were made. For later changes, record the date, reason, whether results had been seen and which hashes changed.

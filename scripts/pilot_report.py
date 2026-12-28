@@ -10,13 +10,12 @@ import numpy as np
 from claimvariance.components import from_probabilities, score_moments
 from claimvariance.primary import noise_ratio
 
-RUN = Path.home() / "local-data" / "runs" / "claimvariance" / "pilot"
 STUDY_ANSWERS = 408
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", type=Path, default=RUN)
+    parser.add_argument("--run", type=Path, required=True)
     folder = parser.parse_args().run
     calls, rows = (
         [json.loads(line) for line in (folder / name).read_bytes().splitlines()]

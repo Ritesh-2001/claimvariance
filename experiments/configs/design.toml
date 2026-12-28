@@ -1,5 +1,4 @@
-# The study settings in one place. The code sets the same values and does not read this file.
-status = "draft"
+# Study settings. tests/test_config.py checks that the code uses the same values.
 seed = 20261228
 
 [data]
@@ -7,24 +6,28 @@ questions = 68
 systems = 6
 
 [runs]
-splits = 6
+methods = ["small", "self_contained", "sentence"]
+splits = 6  # one for whole sentences
 temperature = 0.7
-checker_passes = 1
+max_tokens = 2048
+attempts = 2
 
 [primary]
-question = "re-split versus re-check at equal cost"
+question = "re-split versus re-check at equal expected cost"
 method = "small"
-questions = 68
-budget = 2.0  # multiples of one split plus one checking pass
-statistic = "noise ratio, re-split over re-check"
-cost_unit = "input plus output tokens, evidence once per checking pass"
-similar_margin = 0.9  # similar if the interval lies between 0.9 and 1/0.9
+budget = 2  # multiples of one split plus one checking pass
+statistic = "variance ratio, re-split over re-check"
+cost_unit = "tokens"  # input plus output, evidence once per checking pass
 interval = "leave-one-question-out jackknife on the log ratio, t quantile"
 max_missing_questions = 0.05
+margin = 0.9
+margins_reported = [0.95, 0.9, 0.85]
 
 [secondary]
-methods = ["small", "self_contained", "sentence"]
-repeat_budget = 3.0
+noise_ratios = [["small", "seconds", 2], ["small", "tokens", 3], ["self_contained", "tokens", 2]]
+
+# Planned values for analyses that get their own lock before any human label is opened.
+[later]
 divisions = 200
 bootstrap_draws = 2000
 max_splits = 3

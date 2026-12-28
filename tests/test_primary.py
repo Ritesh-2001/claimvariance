@@ -42,7 +42,26 @@ def test_matches_general_variance_formula(budget, price):
     assert noise_ratio(noise.split, noise.check, price, budget) == pytest.approx(expected)
 
 
-@pytest.mark.parametrize("price", [0.5, 1, 4])
+@pytest.mark.parametrize("budget, price", [(2, 0.46), (2, 5.9), (3, 0.46), (3, 0.9)])
+def test_fractional_checks_match_random_whole_numbers(budget, price):
+    rng = np.random.default_rng(6)
+    split, check, checks = 0.02, 0.09, budget + (budget - 1) * price
+    count = np.floor(checks) + (rng.random(400_000) < checks % 1)
+    assert count.mean() == pytest.approx(checks, rel=0.002)
+    recheck = rng.normal(0, np.sqrt(split + check / count))
+    expected = (split + check) / budget / recheck.var()
+    assert noise_ratio(split, check, price, budget) == pytest.approx(expected, rel=0.01)
+
+
+def test_whole_number_mix_by_hand():
+    # 2.46 checks: two for 54% of questions and three for 46%.
+    share = 0.54 / 2 + 0.46 / 3
+    assert noise_ratio(0.0, 1.0, 0.46) == pytest.approx(0.5 / share)
+    assert noise_ratio(0.0, 1.0, 0.46, continuous=True) == pytest.approx(0.5 * 2.46)
+    assert noise_ratio(0.0, 1.0, 1 - 1e-12) == pytest.approx(noise_ratio(0.0, 1.0, 1))
+
+
+@pytest.mark.parametrize("price", [1, 2, 4])
 def test_break_even_rule(price):
     edge = price / (2 + price)
     assert noise_ratio(edge, 1, price) == pytest.approx(1)
@@ -63,7 +82,7 @@ def test_result_fields_are_consistent():
     r = run(panel())
     assert r.low < r.ratio < r.high
     assert r.checks == pytest.approx(2 + r.cost_ratio)
-    assert r.ratio_fewer_checks <= r.ratio <= r.ratio_more_checks
+    assert r.ratio < r.ratio_continuous
     assert (r.questions, r.dropped) == (40, 0)
 
 
@@ -75,9 +94,9 @@ def test_t_quantile_matches_tables(df, expected):
 def test_verdicts():
     data = panel()
     steady = [np.full_like(data[0], 0.7), *data[1:]]
-    assert run(steady).verdict == "re-check"
+    assert run(steady).direction == "re-check"
     certain = [data[0], np.zeros_like(data[1]), *data[2:]]
-    assert run(certain).verdict == "re-split"
+    assert run(certain).direction == "re-split"
 
 
 def test_missing_question_is_dropped_for_every_system():
@@ -132,15 +151,34 @@ def test_reject_bad_shapes_and_settings():
 
 
 @pytest.mark.parametrize(
-    "low, high, expected",
+    "low, high, direction, size",
     [
-        (0.92, 1.08, "similar"),
-        (0.92, 0.98, "re-split"),
-        (1.02, 1.05, "re-check"),
-        (0.85, 1.05, "unresolved"),
-        (0.95, 1.15, "unresolved"),
+        (0.94, 0.99, "re-split", "similar"),
+        (1.02, 1.05, "re-check", "similar"),
+        (0.92, 1.08, "unresolved", "similar"),
+        (0.70, 0.80, "re-split", "meaningful"),
+        (1.20, 1.40, "re-check", "meaningful"),
+        (0.85, 0.95, "re-split", "unresolved"),
+        (0.85, 1.05, "unresolved", "unresolved"),
+        (0.95, 1.15, "unresolved", "unresolved"),
+        (0.90, 1.00, "unresolved", "unresolved"),
+        (0.80, 0.90, "re-split", "unresolved"),
+        (1 / 0.9, 1.30, "re-check", "unresolved"),
     ],
 )
-def test_near_ties(low, high, expected):
+def test_direction_and_size_are_separate(low, high, direction, size):
     rest = dict.fromkeys(PrimaryResult.__dataclass_fields__, 1.0) | {"low": low, "high": high}
-    assert PrimaryResult(**rest).verdict == expected
+    result = PrimaryResult(**rest)
+    assert (result.direction, result.size()) == (direction, size)
+
+
+def test_other_margins():
+    rest = dict.fromkeys(PrimaryResult.__dataclass_fields__, 1.0) | {"low": 0.87, "high": 0.93}
+    result = PrimaryResult(**rest)
+    assert [result.size(m) for m in (0.95, 0.9, 0.85)] == [
+        "meaningful",
+        "unresolved",
+        "similar",
+    ]
+    with pytest.raises(ValueError):
+        result.size(1)
