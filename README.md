@@ -21,4 +21,8 @@ uv run --offline --locked pytest -q
 uv run --offline --locked python scripts/simulate_primary.py
 ~~~
 
-[RAGTruth++](https://huggingface.co/datasets/blue-guardrails/ragtruth-plus-plus) stays outside Git. No dataset or model is needed for these checks. Confirm data terms and select a code licence before public release.
+[RAGTruth++](https://huggingface.co/datasets/blue-guardrails/ragtruth-plus-plus) stays outside Git. No dataset or model is needed for these checks. Its dataset card states no licence.
+
+## Licence
+
+The code is available under the [MIT License](LICENSE). Datasets and model weights have their own terms.

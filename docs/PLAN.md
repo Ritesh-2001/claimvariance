@@ -41,9 +41,8 @@ Under the first rule re-splitting would win almost automatically. We report meas
 
 ## Needs approval
 
-- Creating a GitHub repository to push to
 - Downloading any other model or dataset
-- Publishing. RAGTruth++ states no licence, so ask its authors about terms first
+- Publishing any RAGTruth++ text. It states no licence, so ask its authors about terms first
 
 ## Decision log
 
