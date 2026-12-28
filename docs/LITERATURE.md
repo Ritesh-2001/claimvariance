@@ -76,6 +76,17 @@ Entries describe the design relevant to this study. A dash means the reviewed ma
 | VeriScore and SAFE | Extraction pipelines | — | End-to-end factuality | — | Human comparisons |
 | ClaimVariance, proposed | Independent seeds | Exact verdict probabilities | Splitting and checking noise in paired gaps | Re-split or re-check at equal cost | Sentence labels and system gaps |
 
+## Second check, 28 December 2026
+
+We searched again for studies that rerun claim splitting, and searched the text of the closest candidates for repeated runs and variance.
+
+- **[Yen (2026)](https://arxiv.org/abs/2608.10627) regenerates every claim split five times** at temperature 0.7. It uses this to check the stability of a probe on model activations. It does not measure the variance of a factuality score or compare splitting with checking. So repeating the splits is not new in itself.
+- **Messing's supplement** lists an "extraction method" variance term. The supplement describes extraction as reading the score out of a model's reply, not as extracting claims. The term is listed as a fixed design choice.
+- **[Amatya et al. (2026)](https://arxiv.org/abs/2610.18415)** test the reproducibility of methods that aim to improve factuality. They show that VeriScore can count non-claims and repeated claims as supported.
+- **[Gupta et al. (2026)](https://arxiv.org/abs/2611.31266)** argue for repeated runs of a deployed RAG system. They study variation in the system, not in a claim-based evaluator.
+
+We found no study that separates splitting noise from checking noise in a factuality score. This was a text search, not a full reading of each paper.
+
 ## Search record and conclusion
 
 Searches combined claim decomposition, variance, repeatability, factuality, repeated runs, judge bias and budget allocation. We searched ACL Anthology and OpenReview directly, including [the Hu submission](https://openreview.net/pdf?id=wT6R0z9kbx) and [the Lu submission](https://openreview.net/pdf?id=pzFpmSVjQE). We searched titles of Wanner, Hu and Messing alongside follow-on work and screened RAGAS, VeriScore and SAFE for rerun studies. We counted conference and preprint versions together. Product issue reports can motivate a test but provide no controlled estimate.
@@ -85,8 +96,9 @@ The closest overlap is nested budget allocation. The narrower study still worth 
 ## Still to check
 
 - [ ] Read Messing (2026), its supplement, and Ning et al. (2026) in full
-- [ ] Follow papers that cite Wanner et al. (2024), Hu et al. (2025) and Messing (2026)
-- [ ] Look for repeatability studies of RAGAS, VeriScore, SAFE and Claimify
+- [ ] Follow papers that cite Wanner et al. (2024), Hu et al. (2025) and Messing (2026) in a citation index. Web searches are done
+- [x] Look for repeatability studies of RAGAS, VeriScore and SAFE. None found
+- [ ] Do the same for Claimify
 - [ ] Confirm the comparison matrix against each paper, especially the dashes
 - [ ] Open the two OpenReview links above. They refused an automated check
 - [ ] Repeat the search and confirm paper versions just before publishing
