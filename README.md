@@ -12,6 +12,8 @@ Three analyses are complete, each locked before its results were seen. See the [
 2. **Does it match people?** Moderately. Small claims beat whole sentences on balanced accuracy, 0.69 against 0.65 (gain 0.038, 0.019 to 0.057), though some of that may come from being stricter. Consistent error made up 76% of the error in system gaps, so repeats of either kind fix only a small part.
 3. **More questions or more repeats?** When a new question costs five passes, fewer questions with repeats had 14% to 23% less error on held-out questions. Counting tokens, more questions come first when they are cheap.
 
+![Most of the error in comparing systems is consistent](docs/figures/errors.png)
+
 One model, one benchmark and one laptop.
 
 The package loads the data without its labels, cuts answers into sentences, splits and checks claims, and runs the primary analysis. Tests and simulations use invented data. The evaluator runs Qwen3.5-9B locally and passed its [pilot](docs/PILOT.md). The [design was frozen](docs/protocol.lock.json) before the main run.

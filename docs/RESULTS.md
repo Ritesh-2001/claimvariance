@@ -15,6 +15,8 @@ Three analyses, each locked before its results were seen: the [primary result](#
 | Small claims, tokens, three passes | 0.778 (0.719 to 0.843) | Re-split | Meaningful |
 | Self-contained claims, tokens, two passes | 0.912 (0.882 to 0.943) | Re-split | Unresolved |
 
+![Noise ratio against the cost of a split](figures/cost.png)
+
 The ratio is re-split variance over re-check variance at equal expected cost. Below 1 favours re-splitting. For the primary result, size is meaningful at a 5% margin and similar at a 15% margin. The three other rows are secondary and are not adjusted for multiple comparisons.
 
 ### What it means
@@ -59,6 +61,8 @@ SHA-256 of the saved run, kept outside Git: `calls.jsonl` c116a365463432d66b3425
 | F1 | 0.553 (0.509 to 0.597) | 0.546 (0.499 to 0.592) | 0.491 (0.439 to 0.544) |
 | Ranking, ignores strictness | 0.788 (0.755 to 0.821) | 0.785 (0.751 to 0.819) | 0.770 (0.730 to 0.809) |
 
+![Agreement with people by method](figures/agreement.png)
+
 Self-contained claims also beat whole sentences, by 0.033 (0.017 to 0.049). Small against self-contained is unresolved: 0.005 (−0.003 to 0.013). Leaving out "Incorrect Refusal" marks changes none of these conclusions (main gain 0.042, 0.022 to 0.061).
 
 ### Findings that cut the other way
@@ -78,6 +82,8 @@ Average squared error of the evaluator's gap between two systems, against the hu
 | Re-split | 0.00287 | 0.00046 | 0.00333 | 1.21 |
 | Re-check, equal tokens | 0.00287 | 0.00051 | 0.00338 | 1.25 |
 | Re-check, equal seconds | 0.00287 | 0.00031 | 0.00317 | 0.97 |
+
+![Consistent error and rerun noise](figures/errors.png)
 
 - **Consistent error is 76% of the one-pass total** for small claims, 67% for self-contained claims and 61% for whole sentences. More passes cannot remove it.
 - **The primary result matters little for agreement with people.** Re-splitting cut rerun noise 10% more than re-checking, but total error by only 1.6% more.

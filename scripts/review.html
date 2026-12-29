@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>ClaimVariance hand review</title>
+<style>
+:root { color-scheme: light dark; --line: light-dark(#d9d8d3, #45443f); --soft: light-dark(#f4f3ef, #262623);
+  --mark: light-dark(#ffe9a8, #5c4a10); --accent: light-dark(#1f5fbf, #8ab4f8); }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, sans-serif; background: light-dark(#fff, #1a1a18); color: light-dark(#1b1b19, #eeede8); }
+header { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
+  padding: 10px 20px; background: inherit; border-bottom: 1px solid var(--line); }
+header progress { flex: 1; min-width: 100px; accent-color: var(--accent); }
+main { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 20px; max-width: 1400px; margin: auto; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } #evidence { max-height: 40vh; } }
+h2 { font-size: 15px; margin: 0 0 6px; }
+section { margin-bottom: 20px; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+#evidence { overflow: auto; max-height: 75vh; padding: 14px; background: var(--soft); border-radius: 8px; }
+mark { background: var(--mark); color: inherit; padding: 1px 2px; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 0 0 16px; }
+legend { font-weight: 600; padding: 0 4px; }
+label { display: block; padding: 4px 0; cursor: pointer; }
+button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); color: inherit; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea { width: 100%; min-height: 60px; font: inherit; padding: 8px; background: transparent; color: inherit; border: 1px solid var(--line); border-radius: 6px; }
+li { margin-bottom: 6px; overflow-wrap: anywhere; }
+#warn { padding: 10px 20px; background: var(--mark); }
+</style>
+</head>
+<body>
+<header>
+  <button id="prev">Previous</button><button id="next">Next</button>
+  <span id="place"></span><progress id="bar" max="100" value="0"></progress><span id="done"></span>
+  <button id="open">First unfinished</button><button id="export">Export answers</button>
+</header>
+<p id="warn" hidden>This browser is not saving your answers. Export before you close the page.</p>
+<main>
+  <div>
+    <h2>Evidence</h2>
+    <div id="evidence" class="text" tabindex="0"></div>
+  </div>
+  <div>
+    <section><h2>Question</h2><div id="question" class="text"></div></section>
+    <section><h2>Answer, judge the highlighted sentence</h2><div id="answer" class="text"></div></section>
+    <fieldset id="judge"><legend>1. Does the evidence support it?</legend></fieldset>
+    <div id="reveal" hidden>
+      <section><h2>What people marked</h2><div id="people"></div></section>
+      <section><h2>What the evaluator said</h2><div id="machine"></div><ul id="claims"></ul></section>
+      <fieldset id="cause"><legend>2. Best explanation</legend></fieldset>
+      <label for="note">Note, optional</label><textarea id="note"></textarea>
+    </div>
+  </div>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const { items, judgements, causes } = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id), KEY = "claimvariance-review-1";
+let answers = {}, at = 0;
+try { answers = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { $("warn").hidden = false; }
+const finished = i => { const a = answers[items[i].id]; return Boolean(a && a.judgement && a.cause); };
+function save(change) {
+  const id = items[at].id;
+  answers[id] = { ...answers[id], ...change };
+  try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch { $("warn").hidden = false; }
+  status();
+}
+function status() {
+  const n = items.filter((_, i) => finished(i)).length;
+  $("place").textContent = `Item ${at + 1} of ${items.length}`;
+  $("done").textContent = `${n} finished`;
+  $("bar").max = items.length; $("bar").value = n;
+  $("prev").disabled = at === 0; $("next").disabled = at === items.length - 1;
+}
+function choices(box, name, options, chosen, pick, locked) {
+  box.querySelectorAll("label").forEach(x => x.remove());
+  options.forEach(option => {
+    const label = document.createElement("label"), input = document.createElement("input");
+    Object.assign(input, { type: "radio", name, checked: option === chosen, disabled: locked });
+    input.addEventListener("change", () => pick(option));
+    label.append(input, " " + option); box.append(label);
+  });
+}
+function show() {
+  const item = items[at], a = answers[item.id] || {};
+  $("evidence").textContent = item.evidence; $("evidence").scrollTop = 0;
+  $("question").textContent = item.question;
+  const mark = document.createElement("mark"); mark.textContent = item.sentence;
+  $("answer").replaceChildren(item.before, mark, item.after);
+  // The first answer is fixed once the labels are visible, so it stays a blind judgement.
+  choices($("judge"), "judge", judgements, a.judgement, v => { save({ judgement: v }); show(); }, Boolean(a.judgement));
+  $("reveal").hidden = !a.judgement;
+  if (a.judgement) {
+    const list = document.createElement("ul");
+    item.marks.forEach(m => { const li = document.createElement("li");
+      li.textContent = `“${m.text}” (${m.label}). ${m.reason}`; list.append(li); });
+    $("people").replaceChildren(item.marks.length ? list : "Nothing marked as unsupported.");
+    const share = Math.round(item.support * 100);
+    $("machine").textContent = `${item.support < 0.5 ? "Failed" : "Passed"} this sentence. It passes in about ${share}% of runs. Claims from one split, with the chance each passes:`;
+    $("claims").replaceChildren(...item.claims.map(([text, p]) => { const li = document.createElement("li");
+      li.textContent = `${Math.round(p * 100)}%: ${text}`; return li; }));
+    choices($("cause"), "cause", causes, a.cause, v => save({ cause: v }), false);
+    $("note").value = a.note || "";
+  }
+  status();
+}
+const go = i => { at = Math.max(0, Math.min(items.length - 1, i)); show(); window.scrollTo(0, 0); };
+$("note").addEventListener("input", e => save({ note: e.target.value }));
+$("prev").onclick = () => go(at - 1); $("next").onclick = () => go(at + 1);
+$("open").onclick = () => { const i = items.findIndex((_, i) => !finished(i)); if (i >= 0) go(i); };
+$("export").onclick = () => {
+  const rows = items.filter(x => answers[x.id]).map(x => ({ id: x.id, group: x.group, bad: x.bad, support: x.support, ...answers[x.id] }));
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(rows, null, 1)], { type: "application/json" }));
+  link.download = "claimvariance-review.json"; link.click(); URL.revokeObjectURL(link.href);
+};
+go(Math.max(0, items.findIndex((_, i) => !finished(i))));
+</script>
+</body>
+</html>
