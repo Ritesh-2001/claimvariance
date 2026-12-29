@@ -3,11 +3,11 @@
 Study of how much claim splitting and claim checking each add to the noise in LLM factuality scores.
 
 ## Status
-- Stage: frozen, see docs/protocol.lock.json (evaluator and primary analysis done, no benchmark results)
+- Stage: frozen, see docs/protocol.lock.json (evaluator and primary analysis done). Main run complete, see docs/RESULTS.md
 - Primary question: re-split or re-check at equal cost, once all 68 questions are used
 - Done: primary analysis, data loader, sentence rules, draft prompts, evaluator and saved runs (tested with a fake model)
 - Done: pilot passed, see docs/PILOT.md
-- Next: the main run, started by the user, then scripts/analyze_primary.py
+- Next: write and lock the secondary analyses before opening any human label
 
 ## Stack
 - Python 3.12 via uv, numpy. MLX-LM is the optional `mlx` extra.

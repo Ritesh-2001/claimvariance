@@ -1,6 +1,6 @@
 # ClaimVariance: Where Should an LLM Evaluator Spend Its Next Call?
 
-**Research proposal.** The [pilot](PILOT.md) is done. There are no benchmark results yet.
+**Research proposal.** The [pilot](PILOT.md) and the [primary result](RESULTS.md) are done.
 
 ## Why this matters
 

@@ -6,7 +6,9 @@ Many factuality evaluators split an answer into claims and check each one. Both 
 
 ## Current status
 
-Pre-inference. The package loads the data without its labels, cuts answers into sentences, splits and checks claims, and runs the primary analysis. Tests and simulations use invented data. The evaluator runs Qwen3.5-9B locally and passed its [pilot](docs/PILOT.md). The [design is frozen](docs/protocol.lock.json) and the main run has not started. There are no benchmark results.
+**First result:** counting tokens, splitting again reduced noise more than checking again (variance ratio 0.90, 95% interval 0.86 to 0.94). Counting measured time on a laptop, checking again won (1.51, 1.34 to 1.71). See the [results](docs/RESULTS.md). Agreement with human labels has not been analysed yet.
+
+The package loads the data without its labels, cuts answers into sentences, splits and checks claims, and runs the primary analysis. Tests and simulations use invented data. The evaluator runs Qwen3.5-9B locally and passed its [pilot](docs/PILOT.md). The [design was frozen](docs/protocol.lock.json) before the main run.
 
 ## Start here
 
