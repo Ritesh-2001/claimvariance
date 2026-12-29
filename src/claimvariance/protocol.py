@@ -24,23 +24,31 @@ FROZEN = (
     "src/claimvariance/store.py",
     "uv.lock",
 )
+# The comparison with human labels has its own lock, made before any label is opened.
+LABEL_LOCK = "docs/labels.lock.json"
+LABEL_FROZEN = (
+    "docs/LABELS.md",
+    LOCK,
+    "scripts/analyze_labels.py",
+    "src/claimvariance/agreement.py",
+)
 
 
-def fingerprints(root: Path = ROOT) -> dict[str, str]:
-    return {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in FROZEN}
+def fingerprints(root: Path = ROOT, names: tuple[str, ...] = FROZEN) -> dict[str, str]:
+    return {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in names}
 
 
-def verify(root: Path = ROOT) -> dict:
+def verify(root: Path = ROOT, lock: str = LOCK, names: tuple[str, ...] = FROZEN) -> dict:
     """Return the lock, or stop and name what changed."""
-    path = root / LOCK
+    path = root / lock
     if not path.exists():
-        raise SystemExit("The study is not frozen yet. Run scripts/freeze.py after review.")
-    lock = json.loads(path.read_text())
-    now = fingerprints(root)
-    changed = [n for n in {*now, *lock["files"]} if now.get(n) != lock["files"].get(n)]
+        raise SystemExit(f"{lock} is missing, so this step is not frozen yet. Review first.")
+    saved = json.loads(path.read_text())
+    now = fingerprints(root, names)
+    changed = [n for n in {*now, *saved["files"]} if now.get(n) != saved["files"].get(n)]
     if changed:
         raise SystemExit("Changed since the freeze: " + ", ".join(sorted(changed)))
-    return lock
+    return saved
 
 
 def verify_data(folder: Path, root: Path = ROOT) -> None:
@@ -48,3 +56,11 @@ def verify_data(folder: Path, root: Path = ROOT) -> None:
         expected, name = line.split()
         if hashlib.sha256((Path(folder) / name).read_bytes()).hexdigest() != expected:
             raise SystemExit(f"{name} differs from the recorded copy")
+
+
+def verify_labels(run: Path, root: Path = ROOT) -> None:
+    """Check both locks and the saved scores before any human label is read."""
+    verify(root)
+    saved = verify(root, LABEL_LOCK, LABEL_FROZEN)
+    if hashlib.sha256((Path(run) / "scores.jsonl").read_bytes()).hexdigest() != saved["scores"]:
+        raise SystemExit("scores.jsonl differs from the locked main run")

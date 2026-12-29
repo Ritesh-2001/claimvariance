@@ -14,6 +14,7 @@ The package loads the data without its labels, cuts answers into sentences, spli
 
 - [Research proposal](docs/PROPOSAL.md) and [literature review](docs/LITERATURE.md)
 - [Methods and decision rules](docs/METHODOLOGY.md) and [settings](experiments/configs/design.toml)
+- [Results](docs/RESULTS.md) and the planned [comparison with human labels](docs/LABELS.md)
 - [Work plan](docs/PLAN.md) and [runbook](docs/RUNBOOK.md)
 
 With the existing Python 3.12 environment, run the offline checks below.
