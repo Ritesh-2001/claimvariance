@@ -1,0 +1,14 @@
+{
+  "frozen": "2026-12-29",
+  "scores": "4b59ac76f3189745ca15bdcfde7ee8fe673bc6c19694698f0ba4aaa8f662019f",
+  "files": {
+    "docs/AMENDMENTS.md": "fbb7dd3d128035b58222a31698be7a1793b3fedbc3b62f37e7edd35a92659a2b",
+    "docs/BUDGET.md": "c7c805871df734672e78da6f6fe8f2a06c71e2c5fd5ce3e9a3f8cf5757af8cfa",
+    "docs/LABELS.md": "44883bc8a4690c16eae769befd7bd5203119abe8917cef6a4396bdb90e9330a6",
+    "docs/protocol.lock.json": "26af934e44dd9a3182170bc50bc6e500b825a511eef582602dfcaaeece3aa3e3",
+    "scripts/analyze_budget.py": "1890af78eddc027bbcb87a5e61d7c934425a5981f783fff0a02a61a00dc6246d",
+    "scripts/analyze_labels.py": "6577688057f08e5df21333686a7882ae658ea28b792d45b08ab404b1b4c74ec4",
+    "src/claimvariance/agreement.py": "ab31fe301b84526ea744649b2664009c3766c8a7bc864fa2d400c70638139c19",
+    "src/claimvariance/budget.py": "87866523ea03e3a4eb747293bf0a0eea85dcbcfbf028bd230bc634e4bd6408ee"
+  }
+}
