@@ -87,6 +87,17 @@ We searched again for studies that rerun claim splitting, and searched the text 
 
 We found no study that separates splitting noise from checking noise in a factuality score. This was a text search, not a full reading of each paper.
 
+## Third check, 29 December 2026
+
+We followed citations through Semantic Scholar and filtered titles and abstracts for words about repeated runs, variance, reliability and claims. It listed 63 papers citing Wanner et al. (2024), 58 citing Hu et al. (2025), 21 citing Messing (2026) and 1 citing Ning et al. (2026). We then searched the text of the closest ones.
+
+- **[Wang et al. (2026), ElementCheck](https://arxiv.org/abs/2608.26118)** swaps the extraction model and the checking model separately. Performance changes less across extractors than across checkers. **This is the closest new result**, and it fits our finding that checking is the noisier step. It compares different models, where we rerun one model, and it does not compare costs.
+- **[Wan et al. (2025), FaStfact](https://arxiv.org/abs/2510.12839)** reports a "variance" for both extraction and verification. The paper defines it as the absolute gap from human annotations, not change between reruns.
+- **[Srinivasan (2026)](https://arxiv.org/abs/2608.11323)** divides variance to size agent evaluations. It has no claim-splitting stage.
+- **Claimify:** two further searches found no study of how much its extraction changes between runs.
+
+The conclusion is unchanged. We found no study that separates splitting noise from checking noise in a factuality score and compares them at equal cost. The filter used abstracts, so a paper that mentions this only in its body could be missed. The citation lists for Claimify and for later versions of these papers were not available.
+
 ## Search record and conclusion
 
 Searches combined claim decomposition, variance, repeatability, factuality, repeated runs, judge bias and budget allocation. We searched ACL Anthology and OpenReview directly, including [the Hu submission](https://openreview.net/pdf?id=wT6R0z9kbx) and [the Lu submission](https://openreview.net/pdf?id=pzFpmSVjQE). We searched titles of Wanner, Hu and Messing alongside follow-on work and screened RAGAS, VeriScore and SAFE for rerun studies. We counted conference and preprint versions together. Product issue reports can motivate a test but provide no controlled estimate.
@@ -95,12 +106,12 @@ The closest overlap is nested budget allocation. The narrower study still worth 
 
 ## Still to check
 
-- [ ] Read Messing (2026), its supplement, and Ning et al. (2026) in full
-- [ ] Follow papers that cite Wanner et al. (2024), Hu et al. (2025) and Messing (2026) in a citation index. Web searches are done
+- [ ] Author to read Messing (2026), its supplement, and Ning et al. (2026) in full
+- [x] Follow papers that cite Wanner et al. (2024), Hu et al. (2025), Messing (2026) and Ning et al. (2026) in a citation index
 - [x] Look for repeatability studies of RAGAS, VeriScore and SAFE. None found
-- [ ] Do the same for Claimify
+- [x] Do the same for Claimify. None found
 - [ ] Confirm the comparison matrix against each paper, especially the dashes
-- [ ] Open the two OpenReview links above. They refused an automated check
-- [ ] Repeat the search and confirm paper versions just before publishing
+- [ ] Open the two OpenReview links above. They refused an automated check twice. Both papers are cited from their published versions
+- [x] Repeat the search and confirm paper versions. On 29 December 2026 the latest were Messing v8, Ning v1, Saha v2, Hu v2 and Wanner v1
 
 Full citations are in [references.bib](references.bib).

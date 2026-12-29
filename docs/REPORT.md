@@ -19,6 +19,8 @@ FActScore [1] made splitting text into atomic facts a standard way to score fact
 
 Separately, work on evaluation noise divides variance among items, prompts, judges and reruns [8], and studies how to spend a budget across questions and repeated runs [9]. We bring the two together. We hold answers and evidence fixed, repeat splitting and checking separately, and compare them at equal cost.
 
+The closest recent result swaps extraction and checking models separately and finds that the checker matters more [13]. It compares models, not reruns.
+
 In a targeted search we found no study that does this for a factuality score. Repeating claim splits is not new in itself [10], and neither are nested variance or budget planning. Our [literature review](LITERATURE.md) lists checks that are still open, so we do not claim to be first.
 
 ## 2. Method
@@ -43,7 +45,7 @@ The run made 34,503 model calls in 10.3 hours, with no crashes and no missing sc
 
 ![Noise ratio against the cost of a split](figures/cost.png)
 
-Checking was the noisier step. Splitting caused 23% (18% to 28%) of rerun variance with small claims. Re-splitting can still win, because each new split also gets new checks.
+Checking was the noisier step, in line with [13]. Splitting caused 23% (18% to 28%) of rerun variance with small claims. Re-splitting can still win, because each new split also gets new checks.
 
 **Cost decides.** A split cost 0.43 of a checking pass in tokens and 5.4 in time, since splitting writes text and a check writes one token. The options break even near 0.88, a figure worked out after the run. The token advantage is about 5% less standard error. We cannot say whether it passes the 10% variance margin we had set for a difference that matters.
 
@@ -124,3 +126,4 @@ The [runbook](RUNBOOK.md) lists the commands. Analyses take seconds from the sav
 10. Yen (2026). [Decomposition-Induced Context-Memory Conflict](https://arxiv.org/abs/2608.10627).
 11. Kümmel (2025). [RAGTruth++](https://www.blueguardrails.com/en/blog/ragtruth-plus-plus-enhanced-hallucination-detection-benchmark).
 12. Niu et al. (2023). [RAGTruth](https://arxiv.org/abs/2401.00396).
+13. Wang et al. (2026). [ElementCheck](https://arxiv.org/abs/2608.26118).
