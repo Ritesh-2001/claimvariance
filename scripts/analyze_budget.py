@@ -13,6 +13,7 @@ from claimvariance.budget import (
     MAIN,
     POLICIES,
     PRICES,
+    SECOND,
     divide,
     jackknife,
     judge,
@@ -78,7 +79,8 @@ def main():
         for i, price in enumerate(PRICES):
             for j, budget in enumerate(BUDGETS):
                 here = (0, i, j)
-                role = "MAIN, " if number == 0 and (price, budget) == MAIN else ""
+                role = {MAIN: "MAIN, ", SECOND: "SECOND, "}.get((price, budget), "")
+                role = role if number == 0 else ""
                 pick = found.chosen[i, j]
                 splits, checks = DESIGNS[pick.argmax()]
                 print(f"  {role}question price {price}, budget {budget}")

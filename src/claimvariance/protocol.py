@@ -27,6 +27,7 @@ FROZEN = (
 # The comparison with human labels has its own lock, made before any label is opened.
 LABEL_LOCK = "docs/labels.lock.json"
 LABEL_FROZEN = (
+    "docs/AMENDMENTS.md",
     "docs/BUDGET.md",
     "docs/LABELS.md",
     LOCK,

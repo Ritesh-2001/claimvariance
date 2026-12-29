@@ -32,6 +32,7 @@ SCENARIOS = (
 )
 CELLS = {
     "main": (PRICES.index(MAIN[0]), BUDGETS.index(MAIN[1])),
+    "price 5, budget 3": (PRICES.index(5), BUDGETS.index(3.0)),
     "free questions, budget 3": (0, BUDGETS.index(3.0)),
     "price 1, budget 1": (PRICES.index(1), BUDGETS.index(1.0)),
 }

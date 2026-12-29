@@ -1,6 +1,6 @@
 # Comparison with human labels
 
-**Draft for review, 29 December 2026. Not locked.** The primary result is known. Scores have not been compared with any human label. Before now we had seen only label totals, a few example spans and checks that the file loads.
+**Locked on 29 December 2026, before any score was compared with a human label.** The primary result was known. We had seen only label totals, a few example spans and checks that the file loads.
 
 A stable evaluator can still be wrong. This analysis asks how well the saved scores match people, and whether that depends on claim size or on where extra passes are spent. It needs no new model runs.
 
@@ -49,6 +49,6 @@ A sentence is **bad** if it shares a letter or digit with any span a person mark
 
 ## Before any label is opened
 
-1. Review this page, then lock it with `scripts/freeze_labels.py`. The lock covers this page, the [budget test](BUDGET.md), the code for both, the first lock and the saved scores.
+1. Lock this page with `scripts/freeze_labels.py`. The lock covers this page, the [budget test](BUDGET.md), the [amendment record](AMENDMENTS.md), the code for both, the first lock and the saved scores.
 2. The budget test also uses human gaps, so it is locked at the same time.
 3. The hand review of 50 disagreements and 50 random sentences comes afterwards. It explains the result and does not change it.
