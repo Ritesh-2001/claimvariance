@@ -8,7 +8,8 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 - Done: primary analysis, data loader, sentence rules, draft prompts, evaluator and saved runs (tested with a fake model)
 - Done: pilot passed, see docs/PILOT.md
 - Done: human labels opened after docs/labels.lock.json, both analyses run once, see docs/RESULTS.md. Do not change locked files or methods
-- Now: the user is doing the hand review of 50 disagreements and 50 random sentences. Next: the report
+- Done: AI error review (Codex), endorsed by the author. Never describe it as an independent human review
+- Now: docs/REPORT.md is a draft for the author to edit. Next: finish docs/LITERATURE.md checks, then tag v1.0
 
 ## Stack
 - Python 3.12 via uv, numpy. MLX-LM is the optional `mlx` extra.
@@ -42,6 +43,7 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 - `scripts/audit_sampling.py`, `scripts/audit_placement.py`: pilot checks on probabilities and claim placement
 - `scripts/figures.py`: report figures, run with `uv run --no-sync --with matplotlib`
 - `scripts/make_review.py`: hand-review page. It holds dataset text, so it is written outside Git. Never publish it
+- `scripts/explore_errors.py`: exploratory error analysis, written after unblinding
 - `scripts/precision.py`: assumed gap sensitivity
 - `scripts/check_data.py`: verifies the local dataset, prints no labels by system
 - `scripts/simulate_primary.py`: checks the primary analysis on invented studies

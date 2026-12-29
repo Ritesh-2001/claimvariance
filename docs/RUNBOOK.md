@@ -42,3 +42,17 @@ uv run --no-sync python scripts/analyze_primary.py
 - **Stopping:** Ctrl-C is safe. The same command continues from the saved calls.
 - **Crashed calls** are tried twice, then recorded as missing. The last line shows how many scores are missing.
 - **The analysis refuses to run** until every call it needs is saved. Do not open human labels before then.
+
+## Rebuild the results
+
+These need the dataset and the saved run, but no model. They take seconds. The first two should match the files in `experiments/results` exactly.
+
+~~~sh
+uv run --no-sync python scripts/analyze_labels.py
+uv run --no-sync python scripts/analyze_budget.py
+uv run --no-sync python scripts/explore_errors.py
+uv run --no-sync python scripts/analyze_primary.py
+uv run --no-sync --with matplotlib python scripts/figures.py
+~~~
+
+`scripts/make_review.py` writes a review page with dataset text beside the saved run. Never publish it.

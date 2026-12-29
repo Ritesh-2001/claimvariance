@@ -1,0 +1,23 @@
+747 sentences fail in most runs: 315 false alarms
+220 sentences pass that people marked
+  false alarms: every claim more likely true than not in at least half the splits: 25 of 315 (8%)
+  correct failures: every claim more likely true than not in at least half the splits: 24 of 432 (6%)
+
+By average number of claims in the sentence
+  0 to 1.5: 687 sentences, 23% marked, good ones flagged 26% by claims and 26% whole, bad ones flagged 58% and 56%
+  1.5 to 2.5: 775 sentences, 28% marked, good ones flagged 21% by claims and 13% whole, bad ones flagged 61% and 47%
+  2.5 to 3.5: 498 sentences, 32% marked, good ones flagged 26% by claims and 11% whole, bad ones flagged 65% and 39%
+  3.5 to 99: 345 sentences, 34% marked, good ones flagged 33% by claims and 8% whole, bad ones flagged 71% and 38%
+
+Other ways to combine the same claims
+  all claims pass (the study rule): flagged 36.0%, balanced accuracy 0.687 (0.663 to 0.711), ranking 0.788 (0.755 to 0.821)
+    minus whole sentence 0.038 (0.019 to 0.057)
+    minus the study rule 0.000 (0.000 to 0.000)
+  weakest claim: flagged 32.8%, balanced accuracy 0.679 (0.655 to 0.703), ranking 0.787 (0.754 to 0.820)
+    minus whole sentence 0.030 (0.012 to 0.048)
+    minus the study rule -0.008 (-0.012 to -0.004)
+  average claim: flagged 23.8%, balanced accuracy 0.627 (0.604 to 0.649), ranking 0.767 (0.727 to 0.807)
+    minus whole sentence -0.022 (-0.036 to -0.009)
+    minus the study rule -0.060 (-0.073 to -0.048)
+  whole sentence: flagged 24.3%, balanced accuracy 0.649 (0.620 to 0.678), ranking 0.770 (0.730 to 0.809)
+    minus the study rule -0.038 (-0.057 to -0.019)

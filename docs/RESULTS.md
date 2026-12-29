@@ -118,4 +118,6 @@ Method: [BUDGET.md](BUDGET.md). **This is for expensive questions,** where a new
 
 Both scripts ran once, unchanged, after the lock. Separate code recalculated the balanced accuracy, the main gain and the bias and noise split, and matched to the digits shown. A random replay with its own divisions gave 0.773 and 0.856 for the two planned budget comparisons, against 0.768 and 0.860.
 
-**Still to do:** a hand review of 50 disagreements and 50 random sentences. It may explain these results but will not change them.
+## Error analysis (exploratory)
+
+See [section 4 of the report](REPORT.md#4-why-does-the-evaluator-disagree-with-people) and the [output](../experiments/results/exploratory_errors.txt). It was written after the labels were opened. The planned hand review was done by an AI model (Codex) and then read and endorsed by the author, so it does not count as an independent human review.

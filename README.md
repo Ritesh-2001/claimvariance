@@ -22,6 +22,7 @@ The package loads the data without its labels, cuts answers into sentences, spli
 
 - [Research proposal](docs/PROPOSAL.md) and [literature review](docs/LITERATURE.md)
 - [Methods and decision rules](docs/METHODOLOGY.md) and [settings](experiments/configs/design.toml)
+- **[Report](docs/REPORT.md)**
 - [Results](docs/RESULTS.md), with the locked plans for the [comparison with human labels](docs/LABELS.md) and [budget test](docs/BUDGET.md)
 - [Amendments and failed checks](docs/AMENDMENTS.md)
 - [Work plan](docs/PLAN.md) and [runbook](docs/RUNBOOK.md)

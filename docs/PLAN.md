@@ -68,5 +68,7 @@ Under the first rule re-splitting would win almost automatically. We report meas
 - **29 December 2026:** Wrote the [held-out budget test](BUDGET.md). It replaces the planned bootstrap with a jackknife, because the bootstrap failed in simulation, and sets the main question price at 5 passes. Decided on invented data, after the primary result and before any label was compared.
 - **29 December 2026:** Added a second planned budget comparison at three times the budget, and collected all failed checks in [one record](AMENDMENTS.md). Then locked the label analysis and budget test together in [labels.lock.json](labels.lock.json), before opening the labels.
 - **29 December 2026:** Opened the human labels after the second lock was public, and ran both analyses once without changes. [Results](RESULTS.md).
+- **29 December 2026:** The planned hand review was replaced by an AI review (Codex) that the author read and endorsed. It read excerpts of long passages. It is reported as that, not as an independent human review. Added an exploratory error analysis after seeing all results.
+- **29 December 2026:** Leave the prompt-wording study out of version 1. It needs new model runs and would not change the main findings.
 
 For every decision dated 28 December, no study question had been run and no human scores by system had been computed. For later changes, record the date, reason, whether results had been seen and which hashes changed.
