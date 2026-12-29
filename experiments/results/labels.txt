@@ -1,0 +1,221 @@
+ALL LABELS
+  2305 sentences, 28.3% marked unsupported by people
+  small: 36.0% flagged
+    balanced accuracy 0.687 (0.663 to 0.711)
+    precision 0.494 (0.430 to 0.557)
+    recall 0.628 (0.586 to 0.671)
+    F1 0.553 (0.509 to 0.597)
+    ranking 0.788 (0.755 to 0.821)
+  self_contained: 33.4% flagged
+    balanced accuracy 0.682 (0.656 to 0.708)
+    precision 0.504 (0.435 to 0.573)
+    recall 0.595 (0.548 to 0.641)
+    F1 0.546 (0.499 to 0.592)
+    ranking 0.785 (0.751 to 0.819)
+  sentence: 24.3% flagged
+    balanced accuracy 0.649 (0.620 to 0.678)
+    precision 0.531 (0.448 to 0.614)
+    recall 0.457 (0.399 to 0.515)
+    F1 0.491 (0.439 to 0.544)
+    ranking 0.770 (0.730 to 0.809)
+  MAIN: small minus sentence, balanced accuracy 0.038 (0.019 to 0.057): small agrees better
+  self_contained minus sentence, balanced accuracy 0.033 (0.017 to 0.049): self_contained agrees better
+  small minus self_contained, balanced accuracy 0.005 (-0.003 to 0.013): unresolved
+
+small: 15 system pairs, 9 clear to people, 0 tied
+  average score minus human score -0.058
+  one pass: squared error 0.003786 = bias 0.002866 + rerun noise 0.000920, wrong winners expected 1.61 of 15, among clear pairs 0.05 of 9
+  re-split: squared error 0.003326 = bias 0.002866 + rerun noise 0.000460, wrong winners expected 1.21 of 15, among clear pairs 0.01 of 9
+  re-check, tokens: squared error 0.003379 = bias 0.002866 + rerun noise 0.000513, wrong winners expected 1.25 of 15, among clear pairs 0.01 of 9
+  re-check, seconds: squared error 0.003171 = bias 0.002866 + rerun noise 0.000305, wrong winners expected 0.97 of 15, among clear pairs 0.00 of 9
+    gpt-3.5-turbo-0613 minus gpt-4-0613: people -0.006 (-0.077 to 0.065), evaluator -0.005, error 0.001 (-0.070 to 0.072)
+    gpt-3.5-turbo-0613 minus llama-2-13b-chat: people 0.159 (0.088 to 0.231), evaluator 0.093, error -0.066 (-0.133 to 0.000)
+    gpt-3.5-turbo-0613 minus llama-2-70b-chat: people 0.127 (0.038 to 0.216), evaluator 0.084, error -0.043 (-0.118 to 0.033)
+    gpt-3.5-turbo-0613 minus llama-2-7b-chat: people 0.222 (0.144 to 0.299), evaluator 0.133, error -0.089 (-0.156 to -0.021)
+    gpt-3.5-turbo-0613 minus mistral-7B-instruct: people 0.184 (0.093 to 0.276), evaluator 0.112, error -0.072 (-0.151 to 0.007)
+    gpt-4-0613 minus llama-2-13b-chat: people 0.165 (0.095 to 0.236), evaluator 0.098, error -0.067 (-0.128 to -0.006)
+    gpt-4-0613 minus llama-2-70b-chat: people 0.133 (0.053 to 0.213), evaluator 0.089, error -0.044 (-0.113 to 0.025)
+    gpt-4-0613 minus llama-2-7b-chat: people 0.227 (0.149 to 0.305), evaluator 0.138, error -0.090 (-0.150 to -0.030)
+    gpt-4-0613 minus mistral-7B-instruct: people 0.190 (0.119 to 0.262), evaluator 0.117, error -0.073 (-0.139 to -0.007)
+    llama-2-13b-chat minus llama-2-70b-chat: people -0.032 (-0.094 to 0.029), evaluator -0.009, error 0.023 (-0.023 to 0.070)
+    llama-2-13b-chat minus llama-2-7b-chat: people 0.062 (-0.008 to 0.132), evaluator 0.040, error -0.023 (-0.079 to 0.034)
+    llama-2-13b-chat minus mistral-7B-instruct: people 0.025 (-0.045 to 0.095), evaluator 0.019, error -0.006 (-0.068 to 0.056)
+    llama-2-70b-chat minus llama-2-7b-chat: people 0.095 (0.022 to 0.168), evaluator 0.049, error -0.046 (-0.105 to 0.013)
+    llama-2-70b-chat minus mistral-7B-instruct: people 0.057 (-0.018 to 0.132), evaluator 0.028, error -0.029 (-0.087 to 0.028)
+    llama-2-7b-chat minus mistral-7B-instruct: people -0.037 (-0.113 to 0.038), evaluator -0.021, error 0.017 (-0.047 to 0.080)
+
+self_contained: 15 system pairs, 9 clear to people, 0 tied
+  average score minus human score -0.028
+  one pass: squared error 0.002683 = bias 0.001799 + rerun noise 0.000884, wrong winners expected 1.12 of 15, among clear pairs 0.01 of 9
+  re-split: squared error 0.002241 = bias 0.001799 + rerun noise 0.000442, wrong winners expected 0.74 of 15, among clear pairs 0.00 of 9
+  re-check, tokens: squared error 0.002284 = bias 0.001799 + rerun noise 0.000485, wrong winners expected 0.79 of 15, among clear pairs 0.00 of 9
+  re-check, seconds: squared error 0.002083 = bias 0.001799 + rerun noise 0.000284, wrong winners expected 0.55 of 15, among clear pairs 0.00 of 9
+    gpt-3.5-turbo-0613 minus gpt-4-0613: people -0.006 (-0.077 to 0.065), evaluator -0.009, error -0.004 (-0.072 to 0.065)
+    gpt-3.5-turbo-0613 minus llama-2-13b-chat: people 0.159 (0.088 to 0.231), evaluator 0.100, error -0.060 (-0.133 to 0.014)
+    gpt-3.5-turbo-0613 minus llama-2-70b-chat: people 0.127 (0.038 to 0.216), evaluator 0.081, error -0.046 (-0.124 to 0.032)
+    gpt-3.5-turbo-0613 minus llama-2-7b-chat: people 0.222 (0.144 to 0.299), evaluator 0.154, error -0.067 (-0.145 to 0.011)
+    gpt-3.5-turbo-0613 minus mistral-7B-instruct: people 0.184 (0.093 to 0.276), evaluator 0.122, error -0.062 (-0.148 to 0.023)
+    gpt-4-0613 minus llama-2-13b-chat: people 0.165 (0.095 to 0.236), evaluator 0.109, error -0.056 (-0.120 to 0.008)
+    gpt-4-0613 minus llama-2-70b-chat: people 0.133 (0.053 to 0.213), evaluator 0.091, error -0.042 (-0.112 to 0.028)
+    gpt-4-0613 minus llama-2-7b-chat: people 0.227 (0.149 to 0.305), evaluator 0.164, error -0.064 (-0.128 to 0.001)
+    gpt-4-0613 minus mistral-7B-instruct: people 0.190 (0.119 to 0.262), evaluator 0.131, error -0.059 (-0.131 to 0.013)
+    llama-2-13b-chat minus llama-2-70b-chat: people -0.032 (-0.094 to 0.029), evaluator -0.018, error 0.014 (-0.036 to 0.064)
+    llama-2-13b-chat minus llama-2-7b-chat: people 0.062 (-0.008 to 0.132), evaluator 0.055, error -0.008 (-0.063 to 0.047)
+    llama-2-13b-chat minus mistral-7B-instruct: people 0.025 (-0.045 to 0.095), evaluator 0.022, error -0.003 (-0.064 to 0.059)
+    llama-2-70b-chat minus llama-2-7b-chat: people 0.095 (0.022 to 0.168), evaluator 0.073, error -0.021 (-0.083 to 0.040)
+    llama-2-70b-chat minus mistral-7B-instruct: people 0.057 (-0.018 to 0.132), evaluator 0.041, error -0.017 (-0.074 to 0.041)
+    llama-2-7b-chat minus mistral-7B-instruct: people -0.037 (-0.113 to 0.038), evaluator -0.033, error 0.005 (-0.059 to 0.069)
+
+sentence: 15 system pairs, 9 clear to people, 0 tied
+  average score minus human score +0.082
+  one pass: squared error 0.001741 = bias 0.001070 + rerun noise 0.000672, wrong winners expected 1.08 of 15, among clear pairs 0.00 of 9
+    gpt-3.5-turbo-0613 minus gpt-4-0613: people -0.006 (-0.077 to 0.065), evaluator 0.007, error 0.013 (-0.051 to 0.076)
+    gpt-3.5-turbo-0613 minus llama-2-13b-chat: people 0.159 (0.088 to 0.231), evaluator 0.134, error -0.026 (-0.098 to 0.046)
+    gpt-3.5-turbo-0613 minus llama-2-70b-chat: people 0.127 (0.038 to 0.216), evaluator 0.084, error -0.043 (-0.118 to 0.032)
+    gpt-3.5-turbo-0613 minus llama-2-7b-chat: people 0.222 (0.144 to 0.299), evaluator 0.178, error -0.043 (-0.121 to 0.034)
+    gpt-3.5-turbo-0613 minus mistral-7B-instruct: people 0.184 (0.093 to 0.276), evaluator 0.153, error -0.032 (-0.107 to 0.044)
+    gpt-4-0613 minus llama-2-13b-chat: people 0.165 (0.095 to 0.236), evaluator 0.127, error -0.038 (-0.112 to 0.035)
+    gpt-4-0613 minus llama-2-70b-chat: people 0.133 (0.053 to 0.213), evaluator 0.078, error -0.055 (-0.127 to 0.017)
+    gpt-4-0613 minus llama-2-7b-chat: people 0.227 (0.149 to 0.305), evaluator 0.171, error -0.056 (-0.126 to 0.014)
+    gpt-4-0613 minus mistral-7B-instruct: people 0.190 (0.119 to 0.262), evaluator 0.146, error -0.044 (-0.119 to 0.030)
+    llama-2-13b-chat minus llama-2-70b-chat: people -0.032 (-0.094 to 0.029), evaluator -0.049, error -0.017 (-0.072 to 0.038)
+    llama-2-13b-chat minus llama-2-7b-chat: people 0.062 (-0.008 to 0.132), evaluator 0.045, error -0.018 (-0.083 to 0.047)
+    llama-2-13b-chat minus mistral-7B-instruct: people 0.025 (-0.045 to 0.095), evaluator 0.019, error -0.006 (-0.071 to 0.059)
+    llama-2-70b-chat minus llama-2-7b-chat: people 0.095 (0.022 to 0.168), evaluator 0.094, error -0.001 (-0.063 to 0.061)
+    llama-2-70b-chat minus mistral-7B-instruct: people 0.057 (-0.018 to 0.132), evaluator 0.068, error 0.011 (-0.054 to 0.076)
+    llama-2-7b-chat minus mistral-7B-instruct: people -0.037 (-0.113 to 0.038), evaluator -0.026, error 0.012 (-0.055 to 0.078)
+
+WITHOUT INCORRECT REFUSALS
+  2305 sentences, 27.3% marked unsupported by people
+  small: 36.0% flagged
+    balanced accuracy 0.688 (0.663 to 0.712)
+    precision 0.480 (0.418 to 0.543)
+    recall 0.633 (0.588 to 0.677)
+    F1 0.546 (0.501 to 0.591)
+    ranking 0.787 (0.754 to 0.819)
+  self_contained: 33.4% flagged
+    balanced accuracy 0.682 (0.655 to 0.708)
+    precision 0.490 (0.422 to 0.557)
+    recall 0.597 (0.549 to 0.646)
+    F1 0.538 (0.491 to 0.585)
+    ranking 0.782 (0.748 to 0.816)
+  sentence: 24.3% flagged
+    balanced accuracy 0.646 (0.617 to 0.675)
+    precision 0.511 (0.430 to 0.593)
+    recall 0.456 (0.395 to 0.516)
+    F1 0.482 (0.428 to 0.536)
+    ranking 0.762 (0.722 to 0.802)
+  MAIN: small minus sentence, balanced accuracy 0.042 (0.022 to 0.061): small agrees better
+  self_contained minus sentence, balanced accuracy 0.036 (0.019 to 0.052): self_contained agrees better
+  small minus self_contained, balanced accuracy 0.006 (-0.002 to 0.014): unresolved
+
+small: 15 system pairs, 8 clear to people, 0 tied
+  average score minus human score -0.071
+  one pass: squared error 0.003806 = bias 0.002885 + rerun noise 0.000920, wrong winners expected 1.72 of 15, among clear pairs 0.01 of 8
+  re-split: squared error 0.003346 = bias 0.002885 + rerun noise 0.000460, wrong winners expected 1.36 of 15, among clear pairs 0.00 of 8
+  re-check, tokens: squared error 0.003398 = bias 0.002885 + rerun noise 0.000513, wrong winners expected 1.40 of 15, among clear pairs 0.00 of 8
+  re-check, seconds: squared error 0.003190 = bias 0.002885 + rerun noise 0.000305, wrong winners expected 1.15 of 15, among clear pairs 0.00 of 8
+    gpt-3.5-turbo-0613 minus gpt-4-0613: people 0.024 (-0.033 to 0.081), evaluator -0.005, error -0.028 (-0.092 to 0.036)
+    gpt-3.5-turbo-0613 minus llama-2-13b-chat: people 0.187 (0.125 to 0.249), evaluator 0.093, error -0.094 (-0.150 to -0.037)
+    gpt-3.5-turbo-0613 minus llama-2-70b-chat: people 0.154 (0.073 to 0.235), evaluator 0.084, error -0.070 (-0.135 to -0.004)
+    gpt-3.5-turbo-0613 minus llama-2-7b-chat: people 0.223 (0.153 to 0.293), evaluator 0.133, error -0.090 (-0.153 to -0.027)
+    gpt-3.5-turbo-0613 minus mistral-7B-instruct: people 0.196 (0.121 to 0.271), evaluator 0.112, error -0.084 (-0.151 to -0.017)
+    gpt-4-0613 minus llama-2-13b-chat: people 0.163 (0.093 to 0.234), evaluator 0.098, error -0.065 (-0.126 to -0.005)
+    gpt-4-0613 minus llama-2-70b-chat: people 0.130 (0.050 to 0.211), evaluator 0.089, error -0.041 (-0.110 to 0.027)
+    gpt-4-0613 minus llama-2-7b-chat: people 0.199 (0.123 to 0.276), evaluator 0.138, error -0.062 (-0.123 to -0.000)
+    gpt-4-0613 minus mistral-7B-instruct: people 0.172 (0.097 to 0.248), evaluator 0.117, error -0.056 (-0.123 to 0.012)
+    llama-2-13b-chat minus llama-2-70b-chat: people -0.033 (-0.094 to 0.028), evaluator -0.009, error 0.024 (-0.024 to 0.072)
+    llama-2-13b-chat minus llama-2-7b-chat: people 0.036 (-0.031 to 0.103), evaluator 0.040, error 0.004 (-0.053 to 0.061)
+    llama-2-13b-chat minus mistral-7B-instruct: people 0.009 (-0.062 to 0.080), evaluator 0.019, error 0.010 (-0.051 to 0.071)
+    llama-2-70b-chat minus llama-2-7b-chat: people 0.069 (-0.003 to 0.141), evaluator 0.049, error -0.020 (-0.080 to 0.040)
+    llama-2-70b-chat minus mistral-7B-instruct: people 0.042 (-0.037 to 0.121), evaluator 0.028, error -0.014 (-0.072 to 0.044)
+    llama-2-7b-chat minus mistral-7B-instruct: people -0.027 (-0.107 to 0.053), evaluator -0.021, error 0.006 (-0.063 to 0.075)
+
+self_contained: 15 system pairs, 8 clear to people, 0 tied
+  average score minus human score -0.041
+  one pass: squared error 0.003009 = bias 0.002125 + rerun noise 0.000884, wrong winners expected 1.35 of 15, among clear pairs 0.01 of 8
+  re-split: squared error 0.002567 = bias 0.002125 + rerun noise 0.000442, wrong winners expected 1.07 of 15, among clear pairs 0.00 of 8
+  re-check, tokens: squared error 0.002610 = bias 0.002125 + rerun noise 0.000485, wrong winners expected 1.10 of 15, among clear pairs 0.00 of 8
+  re-check, seconds: squared error 0.002409 = bias 0.002125 + rerun noise 0.000284, wrong winners expected 0.96 of 15, among clear pairs 0.00 of 8
+    gpt-3.5-turbo-0613 minus gpt-4-0613: people 0.024 (-0.033 to 0.081), evaluator -0.009, error -0.033 (-0.094 to 0.028)
+    gpt-3.5-turbo-0613 minus llama-2-13b-chat: people 0.187 (0.125 to 0.249), evaluator 0.100, error -0.087 (-0.153 to -0.021)
+    gpt-3.5-turbo-0613 minus llama-2-70b-chat: people 0.154 (0.073 to 0.235), evaluator 0.081, error -0.073 (-0.145 to -0.000)
+    gpt-3.5-turbo-0613 minus llama-2-7b-chat: people 0.223 (0.153 to 0.293), evaluator 0.154, error -0.068 (-0.140 to 0.003)
+    gpt-3.5-turbo-0613 minus mistral-7B-instruct: people 0.196 (0.121 to 0.271), evaluator 0.122, error -0.074 (-0.149 to 0.000)
+    gpt-4-0613 minus llama-2-13b-chat: people 0.163 (0.093 to 0.234), evaluator 0.109, error -0.054 (-0.118 to 0.010)
+    gpt-4-0613 minus llama-2-70b-chat: people 0.130 (0.050 to 0.211), evaluator 0.091, error -0.040 (-0.109 to 0.030)
+    gpt-4-0613 minus llama-2-7b-chat: people 0.199 (0.123 to 0.276), evaluator 0.164, error -0.035 (-0.102 to 0.031)
+    gpt-4-0613 minus mistral-7B-instruct: people 0.172 (0.097 to 0.248), evaluator 0.131, error -0.041 (-0.115 to 0.033)
+    llama-2-13b-chat minus llama-2-70b-chat: people -0.033 (-0.094 to 0.028), evaluator -0.018, error 0.014 (-0.036 to 0.065)
+    llama-2-13b-chat minus llama-2-7b-chat: people 0.036 (-0.031 to 0.103), evaluator 0.055, error 0.019 (-0.038 to 0.076)
+    llama-2-13b-chat minus mistral-7B-instruct: people 0.009 (-0.062 to 0.080), evaluator 0.022, error 0.013 (-0.048 to 0.074)
+    llama-2-70b-chat minus llama-2-7b-chat: people 0.069 (-0.003 to 0.141), evaluator 0.073, error 0.004 (-0.059 to 0.068)
+    llama-2-70b-chat minus mistral-7B-instruct: people 0.042 (-0.037 to 0.121), evaluator 0.041, error -0.001 (-0.063 to 0.060)
+    llama-2-7b-chat minus mistral-7B-instruct: people -0.027 (-0.107 to 0.053), evaluator -0.033, error -0.006 (-0.078 to 0.066)
+
+sentence: 15 system pairs, 8 clear to people, 0 tied
+  average score minus human score +0.069
+  one pass: squared error 0.001949 = bias 0.001278 + rerun noise 0.000672, wrong winners expected 0.87 of 15, among clear pairs 0.00 of 8
+    gpt-3.5-turbo-0613 minus gpt-4-0613: people 0.024 (-0.033 to 0.081), evaluator 0.007, error -0.017 (-0.073 to 0.040)
+    gpt-3.5-turbo-0613 minus llama-2-13b-chat: people 0.187 (0.125 to 0.249), evaluator 0.134, error -0.053 (-0.120 to 0.014)
+    gpt-3.5-turbo-0613 minus llama-2-70b-chat: people 0.154 (0.073 to 0.235), evaluator 0.084, error -0.070 (-0.142 to 0.003)
+    gpt-3.5-turbo-0613 minus llama-2-7b-chat: people 0.223 (0.153 to 0.293), evaluator 0.178, error -0.045 (-0.118 to 0.029)
+    gpt-3.5-turbo-0613 minus mistral-7B-instruct: people 0.196 (0.121 to 0.271), evaluator 0.153, error -0.044 (-0.111 to 0.024)
+    gpt-4-0613 minus llama-2-13b-chat: people 0.163 (0.093 to 0.234), evaluator 0.127, error -0.036 (-0.109 to 0.036)
+    gpt-4-0613 minus llama-2-70b-chat: people 0.130 (0.050 to 0.211), evaluator 0.078, error -0.053 (-0.125 to 0.019)
+    gpt-4-0613 minus llama-2-7b-chat: people 0.199 (0.123 to 0.276), evaluator 0.171, error -0.028 (-0.100 to 0.044)
+    gpt-4-0613 minus mistral-7B-instruct: people 0.172 (0.097 to 0.248), evaluator 0.146, error -0.027 (-0.105 to 0.051)
+    llama-2-13b-chat minus llama-2-70b-chat: people -0.033 (-0.094 to 0.028), evaluator -0.049, error -0.016 (-0.071 to 0.038)
+    llama-2-13b-chat minus llama-2-7b-chat: people 0.036 (-0.031 to 0.103), evaluator 0.045, error 0.009 (-0.055 to 0.072)
+    llama-2-13b-chat minus mistral-7B-instruct: people 0.009 (-0.062 to 0.080), evaluator 0.019, error 0.010 (-0.058 to 0.077)
+    llama-2-70b-chat minus llama-2-7b-chat: people 0.069 (-0.003 to 0.141), evaluator 0.094, error 0.025 (-0.037 to 0.087)
+    llama-2-70b-chat minus mistral-7B-instruct: people 0.042 (-0.037 to 0.121), evaluator 0.068, error 0.026 (-0.043 to 0.095)
+    llama-2-7b-chat minus mistral-7B-instruct: people -0.027 (-0.107 to 0.053), evaluator -0.026, error 0.001 (-0.074 to 0.076)
+
+EXPLORATORY, qa only
+  1394 sentences, 28.0% marked unsupported by people
+  small: 42.9% flagged
+    balanced accuracy 0.682 (0.647 to 0.717)
+    precision 0.450 (0.370 to 0.530)
+    recall 0.691 (0.636 to 0.746)
+    F1 0.545 (0.482 to 0.608)
+    ranking 0.783 (0.736 to 0.830)
+  self_contained: 41.0% flagged
+    balanced accuracy 0.682 (0.646 to 0.717)
+    precision 0.458 (0.373 to 0.544)
+    recall 0.671 (0.612 to 0.731)
+    F1 0.545 (0.478 to 0.611)
+    ranking 0.784 (0.737 to 0.832)
+  sentence: 32.3% flagged
+    balanced accuracy 0.663 (0.624 to 0.703)
+    precision 0.483 (0.385 to 0.581)
+    recall 0.558 (0.489 to 0.628)
+    F1 0.518 (0.445 to 0.591)
+    ranking 0.787 (0.732 to 0.843)
+  MAIN: small minus sentence, balanced accuracy 0.018 (-0.008 to 0.045): unresolved
+  self_contained minus sentence, balanced accuracy 0.018 (-0.005 to 0.041): unresolved
+  small minus self_contained, balanced accuracy 0.000 (-0.010 to 0.010): unresolved
+
+EXPLORATORY, summary only
+  911 sentences, 28.8% marked unsupported by people
+  small: 25.4% flagged
+    balanced accuracy 0.697 (0.672 to 0.723)
+    precision 0.606 (0.541 to 0.671)
+    recall 0.535 (0.485 to 0.584)
+    F1 0.568 (0.521 to 0.615)
+    ranking 0.825 (0.791 to 0.858)
+  self_contained: 21.7% flagged
+    balanced accuracy 0.685 (0.659 to 0.711)
+    precision 0.637 (0.575 to 0.700)
+    recall 0.480 (0.434 to 0.526)
+    F1 0.548 (0.503 to 0.592)
+    ranking 0.827 (0.797 to 0.858)
+  sentence: 12.1% flagged
+    balanced accuracy 0.630 (0.611 to 0.649)
+    precision 0.726 (0.658 to 0.794)
+    recall 0.306 (0.268 to 0.345)
+    F1 0.431 (0.391 to 0.471)
+    ranking 0.835 (0.803 to 0.866)
+  MAIN: small minus sentence, balanced accuracy 0.067 (0.050 to 0.084): small agrees better
+  self_contained minus sentence, balanced accuracy 0.055 (0.041 to 0.069): self_contained agrees better
+  small minus self_contained, balanced accuracy 0.012 (0.001 to 0.023): small agrees better

@@ -6,7 +6,13 @@ Many factuality evaluators split an answer into claims and check each one. Both 
 
 ## Current status
 
-**First result:** counting tokens, splitting again reduced noise more than checking again (variance ratio 0.90, 95% interval 0.86 to 0.94). Counting measured time on a laptop, checking again won (1.51, 1.34 to 1.71). See the [results](docs/RESULTS.md). Agreement with human labels has not been analysed yet.
+Three analyses are complete, each locked before its results were seen. See the [results](docs/RESULTS.md).
+
+1. **Re-split or re-check?** It depends on cost. Splitting again left 10% less rerun variance than checking again at equal token cost (ratio 0.90, 95% interval 0.86 to 0.94). At equal measured time on a laptop, checking again won (1.51, 1.34 to 1.71).
+2. **Does it match people?** Moderately. Small claims beat whole sentences on balanced accuracy, 0.69 against 0.65 (gain 0.038, 0.019 to 0.057), though some of that may come from being stricter. Consistent error made up 76% of the error in system gaps, so repeats of either kind fix only a small part.
+3. **More questions or more repeats?** When a new question costs five passes, fewer questions with repeats had 14% to 23% less error on held-out questions. Counting tokens, more questions come first when they are cheap.
+
+One model, one benchmark and one laptop.
 
 The package loads the data without its labels, cuts answers into sentences, splits and checks claims, and runs the primary analysis. Tests and simulations use invented data. The evaluator runs Qwen3.5-9B locally and passed its [pilot](docs/PILOT.md). The [design was frozen](docs/protocol.lock.json) before the main run.
 
@@ -14,7 +20,7 @@ The package loads the data without its labels, cuts answers into sentences, spli
 
 - [Research proposal](docs/PROPOSAL.md) and [literature review](docs/LITERATURE.md)
 - [Methods and decision rules](docs/METHODOLOGY.md) and [settings](experiments/configs/design.toml)
-- [Results](docs/RESULTS.md) and the planned [comparison with human labels](docs/LABELS.md) and [budget test](docs/BUDGET.md)
+- [Results](docs/RESULTS.md), with the locked plans for the [comparison with human labels](docs/LABELS.md) and [budget test](docs/BUDGET.md)
 - [Amendments and failed checks](docs/AMENDMENTS.md)
 - [Work plan](docs/PLAN.md) and [runbook](docs/RUNBOOK.md)
 

@@ -1,0 +1,369 @@
+
+small, cost in tokens
+  reading probabilities saves 80% against 5 splits x 1 checks
+  question price 0, budget 0.25
+    planner: 8.0 questions, most often 1 splits x 1 checks (100% of halves)
+    error over more questions 1.000 (1.000 to 1.000): unresolved
+    error against people minus more questions +0.00000 (+0.00000 to +0.00000)
+      planner: 8.0 questions, error 0.012860, ratio 1.000, against people 0.016651
+      more questions: 8.0 questions, error 0.012860, ratio 1.000, against people 0.016651
+      repeat splits: 2.0 questions, error 0.034903, ratio 2.714, against people 0.038663
+      repeat checks: 3.0 questions, error 0.025950, ratio 2.018, against people 0.029742
+  question price 0, budget 0.5
+    planner: 17.0 questions, most often 1 splits x 1 checks (100% of halves)
+    error over more questions 1.000 (1.000 to 1.000): unresolved
+    error against people minus more questions +0.00000 (+0.00000 to +0.00000)
+      planner: 17.0 questions, error 0.005280, ratio 1.000, against people 0.009071
+      more questions: 17.0 questions, error 0.005280, ratio 1.000, against people 0.009071
+      repeat splits: 5.0 questions, error 0.013110, ratio 2.483, against people 0.016870
+      repeat checks: 7.0 questions, error 0.010289, ratio 1.949, against people 0.014080
+  question price 0, budget 1.0
+    planner: 34.0 questions, most often 1 splits x 1 checks (100% of halves)
+    error over more questions 1.000 (1.000 to 1.000): unresolved
+    error against people minus more questions +0.00000 (+0.00000 to +0.00000)
+      planner: 34.0 questions, error 0.001911, ratio 1.000, against people 0.005702
+      more questions: 34.0 questions, error 0.001911, ratio 1.000, against people 0.005702
+      repeat splits: 11.0 questions, error 0.005185, ratio 2.713, against people 0.008945
+      repeat checks: 14.0 questions, error 0.004415, ratio 2.311, against people 0.008207
+  question price 0, budget 2.0
+    planner: 34.0 questions, most often 2 splits x 1 checks (100% of halves)
+    error over more questions 0.528 (0.515 to 0.541): planner has less error
+    error against people minus more questions -0.00092 (-0.00113 to -0.00072)
+      planner: 34.0 questions, error 0.001009, ratio 0.528, against people 0.004777
+      more questions: 34.0 questions, error 0.001911, ratio 1.000, against people 0.005702
+      repeat splits: 22.0 questions, error 0.001883, ratio 0.986, against people 0.005643
+      repeat checks: 28.0 questions, error 0.001479, ratio 0.774, against people 0.005270
+  question price 0, budget 3.0
+    planner: 34.0 questions, most often 3 splits x 1 checks (100% of halves)
+    error over more questions 0.376 (0.360 to 0.392): planner has less error
+    error against people minus more questions -0.00122 (-0.00151 to -0.00094)
+      planner: 34.0 questions, error 0.000718, ratio 0.376, against people 0.004478
+      more questions: 34.0 questions, error 0.001911, ratio 1.000, against people 0.005702
+      repeat splits: 34.0 questions, error 0.000718, ratio 0.376, against people 0.004478
+      repeat checks: 34.0 questions, error 0.000960, ratio 0.503, against people 0.004752
+  question price 1, budget 0.25
+    planner: 4.0 questions, most often 1 splits x 1 checks (99% of halves)
+    error over more questions 1.001 (0.995 to 1.007): unresolved
+    error against people minus more questions +0.00002 (-0.00013 to +0.00018)
+      planner: 4.0 questions, error 0.027202, ratio 1.001, against people 0.030993
+      more questions: 4.0 questions, error 0.027178, ratio 1.000, against people 0.030969
+      repeat splits: 2.0 questions, error 0.034903, ratio 1.284, against people 0.038663
+      repeat checks: 2.0 questions, error 0.039655, ratio 1.459, against people 0.043446
+  question price 1, budget 0.5
+    planner: 8.0 questions, most often 1 splits x 1 checks (99% of halves)
+    error over more questions 1.001 (0.995 to 1.007): unresolved
+    error against people minus more questions +0.00001 (-0.00007 to +0.00009)
+      planner: 8.0 questions, error 0.012872, ratio 1.001, against people 0.016663
+      more questions: 8.0 questions, error 0.012860, ratio 1.000, against people 0.016651
+      repeat splits: 4.0 questions, error 0.016742, ratio 1.302, against people 0.020502
+      repeat checks: 4.7 questions, error 0.016294, ratio 1.267, against people 0.020085
+  question price 1, budget 1.0
+    planner: 17.0 questions, most often 1 splits x 1 checks (100% of halves)
+    error over more questions 1.000 (1.000 to 1.000): unresolved
+    error against people minus more questions +0.00000 (+0.00000 to +0.00000)
+      planner: 17.0 questions, error 0.005280, ratio 1.000, against people 0.009071
+      more questions: 17.0 questions, error 0.005280, ratio 1.000, against people 0.009071
+      repeat splits: 8.0 questions, error 0.007662, ratio 1.451, against people 0.011422
+      repeat checks: 9.7 questions, error 0.007055, ratio 1.336, against people 0.010846
+  question price 1, budget 2.0
+    planner: 34.0 questions, most often 1 splits x 1 checks (100% of halves)
+    error over more questions 1.000 (0.999 to 1.001): unresolved
+    error against people minus more questions +0.00000 (-0.00000 to +0.00000)
+      planner: 34.0 questions, error 0.001911, ratio 1.000, against people 0.005702
+      more questions: 34.0 questions, error 0.001911, ratio 1.000, against people 0.005702
+      repeat splits: 17.0 questions, error 0.002855, ratio 1.494, against people 0.006614
+      repeat checks: 19.7 questions, error 0.002722, ratio 1.424, against people 0.006513
+  question price 1, budget 3.0
+    planner: 34.0 questions, most often 2 splits x 1 checks (100% of halves)
+    error over more questions 0.528 (0.515 to 0.541): planner has less error
+    error against people minus more questions -0.00092 (-0.00113 to -0.00072)
+      planner: 34.0 questions, error 0.001009, ratio 0.528, against people 0.004777
+      more questions: 34.0 questions, error 0.001911, ratio 1.000, against people 0.005702
+      repeat splits: 25.0 questions, error 0.001487, ratio 0.778, against people 0.005247
+      repeat checks: 29.7 questions, error 0.001313, ratio 0.687, against people 0.005104
+  question price 5, budget 0.25
+    planner: 1.0 questions, most often 2 splits x 2 checks (100% of halves)
+    error over more questions 0.615 (0.568 to 0.666): planner has less error
+    error against people minus more questions -0.04355 (-0.05027 to -0.03682)
+      planner: 1.0 questions, error 0.069560, ratio 0.615, against people 0.073328
+      more questions: 1.0 questions, error 0.113084, ratio 1.000, against people 0.116875
+      repeat splits: 1.0 questions, error 0.071225, ratio 0.630, against people 0.074985
+      repeat checks: 1.0 questions, error 0.080767, ratio 0.714, against people 0.084558
+  question price 5, budget 0.5
+    planner: 2.0 questions, most often 2 splits x 2 checks (100% of halves)
+    error over more questions 0.610 (0.563 to 0.661): planner has less error
+    error against people minus more questions -0.02177 (-0.02514 to -0.01841)
+      planner: 2.0 questions, error 0.034062, ratio 0.610, against people 0.037831
+      more questions: 2.0 questions, error 0.055813, ratio 1.000, against people 0.059604
+      repeat splits: 2.0 questions, error 0.034903, ratio 0.625, against people 0.038663
+      repeat checks: 2.0 questions, error 0.039655, ratio 0.710, against people 0.043446
+  MAIN, question price 5, budget 1.0
+    planner: 4.2 questions, most often 2 splits x 2 checks (79% of halves)
+    error over more questions 0.768 (0.698 to 0.845): planner has less error
+    error against people minus more questions -0.00501 (-0.00646 to -0.00357)
+      planner: 4.2 questions, error 0.016477, ratio 0.768, against people 0.020228
+      more questions: 5.0 questions, error 0.021450, ratio 1.000, against people 0.025242
+      repeat splits: 4.0 questions, error 0.016742, ratio 0.781, against people 0.020502
+      repeat checks: 4.0 questions, error 0.019098, ratio 0.890, against people 0.022890
+  question price 5, budget 2.0
+    planner: 8.4 questions, most often 2 splits x 2 checks (79% of halves)
+    error over more questions 0.840 (0.759 to 0.929): planner has less error
+    error against people minus more questions -0.00148 (-0.00218 to -0.00077)
+      planner: 8.4 questions, error 0.007519, ratio 0.840, against people 0.011269
+      more questions: 11.0 questions, error 0.008955, ratio 1.000, against people 0.012746
+      repeat splits: 8.0 questions, error 0.007662, ratio 0.856, against people 0.011422
+      repeat checks: 9.0 questions, error 0.007678, ratio 0.857, against people 0.011469
+  SECOND, question price 5, budget 3.0
+    planner: 12.9 questions, most often 2 splits x 2 checks (61% of halves)
+    error over more questions 0.860 (0.778 to 0.951): planner has less error
+    error against people minus more questions -0.00077 (-0.00122 to -0.00031)
+      planner: 12.9 questions, error 0.004540, ratio 0.860, against people 0.008305
+      more questions: 17.0 questions, error 0.005280, ratio 1.000, against people 0.009071
+      repeat splits: 12.0 questions, error 0.004635, ratio 0.878, against people 0.008395
+      repeat checks: 13.0 questions, error 0.004867, ratio 0.922, against people 0.008658
+
+small, cost in seconds
+  reading probabilities saves 66% against 2 splits x 4 checks
+  question price 0, budget 0.25
+    planner: 7.0 questions, most often 1 splits x 2 checks (100% of halves)
+    error over more questions 0.890 (0.856 to 0.925): planner has less error
+    error against people minus more questions -0.00142 (-0.00183 to -0.00100)
+      planner: 7.0 questions, error 0.011443, ratio 0.890, against people 0.015234
+      more questions: 8.0 questions, error 0.012860, ratio 1.000, against people 0.016651
+      repeat splits: 2.0 questions, error 0.034903, ratio 2.714, against people 0.038663
+      repeat checks: 6.0 questions, error 0.012246, ratio 0.952, against people 0.016037
+  question price 0, budget 0.5
+    planner: 13.9 questions, most often 1 splits x 2 checks (92% of halves)
+    error over more questions 0.943 (0.899 to 0.991): planner has less error
+    error against people minus more questions -0.00030 (-0.00054 to -0.00006)
+      planner: 13.9 questions, error 0.004981, ratio 0.943, against people 0.008773
+      more questions: 17.0 questions, error 0.005280, ratio 1.000, against people 0.009071
+      repeat splits: 5.0 questions, error 0.013110, ratio 2.483, against people 0.016870
+      repeat checks: 12.1 questions, error 0.005349, ratio 1.013, against people 0.009140
+  question price 0, budget 1.0
+    planner: 29.0 questions, most often 1 splits x 2 checks (99% of halves)
+    error over more questions 0.867 (0.823 to 0.914): planner has less error
+    error against people minus more questions -0.00025 (-0.00035 to -0.00015)
+      planner: 29.0 questions, error 0.001657, ratio 0.867, against people 0.005449
+      more questions: 34.0 questions, error 0.001911, ratio 1.000, against people 0.005702
+      repeat splits: 11.0 questions, error 0.005185, ratio 2.713, against people 0.008945
+      repeat checks: 25.1 questions, error 0.001820, ratio 0.953, against people 0.005611
+  question price 0, budget 2.0
+    planner: 33.1 questions, most often 1 splits x 3 checks (71% of halves)
+    error over more questions 0.518 (0.453 to 0.592): planner has less error
+    error against people minus more questions -0.00092 (-0.00109 to -0.00074)
+      planner: 33.1 questions, error 0.000989, ratio 0.518, against people 0.004785
+      more questions: 34.0 questions, error 0.001911, ratio 1.000, against people 0.005702
+      repeat splits: 22.0 questions, error 0.001883, ratio 0.986, against people 0.005643
+      repeat checks: 34.0 questions, error 0.000960, ratio 0.503, against people 0.004752
+  question price 0, budget 3.0
+    planner: 34.0 questions, most often 2 splits x 3 checks (100% of halves)
+    error over more questions 0.279 (0.244 to 0.320): planner has less error
+    error against people minus more questions -0.00140 (-0.00166 to -0.00114)
+      planner: 34.0 questions, error 0.000534, ratio 0.279, against people 0.004302
+      more questions: 34.0 questions, error 0.001911, ratio 1.000, against people 0.005702
+      repeat splits: 34.0 questions, error 0.000718, ratio 0.376, against people 0.004478
+      repeat checks: 34.0 questions, error 0.000960, ratio 0.503, against people 0.004752
+  question price 1, budget 0.25
+    planner: 3.1 questions, most often 1 splits x 3 checks (95% of halves)
+    error over more questions 0.960 (0.894 to 1.031): unresolved
+    error against people minus more questions -0.00109 (-0.00285 to +0.00068)
+      planner: 3.1 questions, error 0.026092, ratio 0.960, against people 0.029884
+      more questions: 4.0 questions, error 0.027178, ratio 1.000, against people 0.030969
+      repeat splits: 2.0 questions, error 0.034903, ratio 1.284, against people 0.038663
+      repeat checks: 3.0 questions, error 0.025950, ratio 0.955, against people 0.029742
+  question price 1, budget 0.5
+    planner: 7.0 questions, most often 1 splits x 3 checks (100% of halves)
+    error over more questions 0.800 (0.757 to 0.846): planner has less error
+    error against people minus more questions -0.00257 (-0.00314 to -0.00200)
+      planner: 7.0 questions, error 0.010289, ratio 0.800, against people 0.014080
+      more questions: 8.0 questions, error 0.012860, ratio 1.000, against people 0.016651
+      repeat splits: 4.0 questions, error 0.016742, ratio 1.302, against people 0.020502
+      repeat checks: 7.0 questions, error 0.010289, ratio 0.800, against people 0.014080
+  question price 1, budget 1.0
+    planner: 14.0 questions, most often 1 splits x 3 checks (100% of halves)
+    error over more questions 0.836 (0.786 to 0.890): planner has less error
+    error against people minus more questions -0.00086 (-0.00114 to -0.00059)
+      planner: 14.0 questions, error 0.004415, ratio 0.836, against people 0.008207
+      more questions: 17.0 questions, error 0.005280, ratio 1.000, against people 0.009071
+      repeat splits: 8.0 questions, error 0.007662, ratio 1.451, against people 0.011422
+      repeat checks: 14.0 questions, error 0.004415, ratio 0.836, against people 0.008207
+  question price 1, budget 2.0
+    planner: 29.0 questions, most often 1 splits x 3 checks (100% of halves)
+    error over more questions 0.721 (0.666 to 0.780): planner has less error
+    error against people minus more questions -0.00053 (-0.00067 to -0.00040)
+      planner: 29.0 questions, error 0.001377, ratio 0.721, against people 0.005169
+      more questions: 34.0 questions, error 0.001911, ratio 1.000, against people 0.005702
+      repeat splits: 17.0 questions, error 0.002855, ratio 1.494, against people 0.006614
+      repeat checks: 29.0 questions, error 0.001377, ratio 0.721, against people 0.005169
+  question price 1, budget 3.0
+    planner: 30.2 questions, most often 2 splits x 2 checks (84% of halves)
+    error over more questions 0.495 (0.448 to 0.547): planner has less error
+    error against people minus more questions -0.00099 (-0.00122 to -0.00076)
+      planner: 30.2 questions, error 0.000946, ratio 0.495, against people 0.004713
+      more questions: 34.0 questions, error 0.001911, ratio 1.000, against people 0.005702
+      repeat splits: 25.0 questions, error 0.001487, ratio 0.778, against people 0.005247
+      repeat checks: 34.0 questions, error 0.000960, ratio 0.503, against people 0.004752
+  question price 5, budget 0.25
+    planner: 1.0 questions, most often 3 splits x 2 checks (100% of halves)
+    error over more questions 0.558 (0.505 to 0.618): planner has less error
+    error against people minus more questions -0.04997 (-0.05776 to -0.04218)
+      planner: 1.0 questions, error 0.063145, ratio 0.558, against people 0.066905
+      more questions: 1.0 questions, error 0.113084, ratio 1.000, against people 0.116875
+      repeat splits: 1.0 questions, error 0.071225, ratio 0.630, against people 0.074985
+      repeat checks: 1.0 questions, error 0.080767, ratio 0.714, against people 0.084558
+  question price 5, budget 0.5
+    planner: 2.0 questions, most often 3 splits x 2 checks (100% of halves)
+    error over more questions 0.553 (0.500 to 0.612): planner has less error
+    error against people minus more questions -0.02498 (-0.02888 to -0.02108)
+      planner: 2.0 questions, error 0.030863, ratio 0.553, against people 0.034623
+      more questions: 2.0 questions, error 0.055813, ratio 1.000, against people 0.059604
+      repeat splits: 2.0 questions, error 0.034903, ratio 0.625, against people 0.038663
+      repeat checks: 2.0 questions, error 0.039655, ratio 0.710, against people 0.043446
+  question price 5, budget 1.0
+    planner: 4.2 questions, most often 3 splits x 2 checks (76% of halves)
+    error over more questions 0.695 (0.618 to 0.782): planner has less error
+    error against people minus more questions -0.00659 (-0.00825 to -0.00492)
+      planner: 4.2 questions, error 0.014909, ratio 0.695, against people 0.018656
+      more questions: 5.0 questions, error 0.021450, ratio 1.000, against people 0.025242
+      repeat splits: 4.0 questions, error 0.016742, ratio 0.781, against people 0.020502
+      repeat checks: 5.0 questions, error 0.014987, ratio 0.699, against people 0.018778
+  question price 5, budget 2.0
+    planner: 9.0 questions, most often 2 splits x 2 checks (94% of halves)
+    error over more questions 0.724 (0.658 to 0.797): planner has less error
+    error against people minus more questions -0.00250 (-0.00315 to -0.00186)
+      planner: 9.0 questions, error 0.006487, ratio 0.724, against people 0.010244
+      more questions: 11.0 questions, error 0.008955, ratio 1.000, against people 0.012746
+      repeat splits: 8.0 questions, error 0.007662, ratio 0.856, against people 0.011422
+      repeat checks: 10.0 questions, error 0.006765, ratio 0.755, against people 0.010556
+  question price 5, budget 3.0
+    planner: 14.7 questions, most often 1 splits x 3 checks (58% of halves)
+    error over more questions 0.708 (0.653 to 0.767): planner has less error
+    error against people minus more questions -0.00156 (-0.00192 to -0.00121)
+      planner: 14.7 questions, error 0.003736, ratio 0.708, against people 0.007509
+      more questions: 17.0 questions, error 0.005280, ratio 1.000, against people 0.009071
+      repeat splits: 12.0 questions, error 0.004635, ratio 0.878, against people 0.008395
+      repeat checks: 16.0 questions, error 0.003681, ratio 0.697, against people 0.007472
+
+self_contained, cost in tokens
+  reading probabilities saves 80% against 5 splits x 1 checks
+  question price 0, budget 0.25
+    planner: 8.0 questions, most often 1 splits x 1 checks (100% of halves)
+    error over more questions 1.000 (1.000 to 1.000): unresolved
+    error against people minus more questions +0.00000 (+0.00000 to +0.00000)
+      planner: 8.0 questions, error 0.012778, ratio 1.000, against people 0.015642
+      more questions: 8.0 questions, error 0.012778, ratio 1.000, against people 0.015642
+      repeat splits: 2.0 questions, error 0.035400, ratio 2.770, against people 0.038239
+      repeat checks: 3.0 questions, error 0.026113, ratio 2.044, against people 0.028977
+  question price 0, budget 0.5
+    planner: 17.0 questions, most often 1 splits x 1 checks (100% of halves)
+    error over more questions 1.000 (1.000 to 1.000): unresolved
+    error against people minus more questions +0.00000 (+0.00000 to +0.00000)
+      planner: 17.0 questions, error 0.005227, ratio 1.000, against people 0.008091
+      more questions: 17.0 questions, error 0.005227, ratio 1.000, against people 0.008091
+      repeat splits: 5.0 questions, error 0.013280, ratio 2.541, against people 0.016119
+      repeat checks: 7.0 questions, error 0.010343, ratio 1.979, against people 0.013207
+  question price 0, budget 1.0
+    planner: 34.0 questions, most often 1 splits x 1 checks (100% of halves)
+    error over more questions 1.000 (1.000 to 1.000): unresolved
+    error against people minus more questions +0.00000 (+0.00000 to +0.00000)
+      planner: 34.0 questions, error 0.001871, ratio 1.000, against people 0.004735
+      more questions: 34.0 questions, error 0.001871, ratio 1.000, against people 0.004735
+      repeat splits: 11.0 questions, error 0.005236, ratio 2.799, against people 0.008075
+      repeat checks: 14.0 questions, error 0.004429, ratio 2.367, against people 0.007293
+  question price 0, budget 2.0
+    planner: 34.0 questions, most often 2 splits x 1 checks (100% of halves)
+    error over more questions 0.527 (0.518 to 0.537): planner has less error
+    error against people minus more questions -0.00091 (-0.00109 to -0.00072)
+      planner: 34.0 questions, error 0.000986, ratio 0.527, against people 0.003830
+      more questions: 34.0 questions, error 0.001871, ratio 1.000, against people 0.004735
+      repeat splits: 22.0 questions, error 0.001884, ratio 1.007, against people 0.004724
+      repeat checks: 28.0 questions, error 0.001468, ratio 0.785, against people 0.004332
+  question price 0, budget 3.0
+    planner: 34.0 questions, most often 3 splits x 1 checks (100% of halves)
+    error over more questions 0.375 (0.361 to 0.389): planner has less error
+    error against people minus more questions -0.00119 (-0.00142 to -0.00097)
+      planner: 34.0 questions, error 0.000702, ratio 0.375, against people 0.003541
+      more questions: 34.0 questions, error 0.001871, ratio 1.000, against people 0.004735
+      repeat splits: 34.0 questions, error 0.000702, ratio 0.375, against people 0.003541
+      repeat checks: 34.0 questions, error 0.000950, ratio 0.508, against people 0.003814
+  question price 1, budget 0.25
+    planner: 4.0 questions, most often 1 splits x 1 checks (100% of halves)
+    error over more questions 1.000 (0.998 to 1.002): unresolved
+    error against people minus more questions +0.00000 (-0.00004 to +0.00004)
+      planner: 4.0 questions, error 0.027040, ratio 1.000, against people 0.029904
+      more questions: 4.0 questions, error 0.027040, ratio 1.000, against people 0.029904
+      repeat splits: 2.0 questions, error 0.035400, ratio 1.309, against people 0.038239
+      repeat checks: 2.0 questions, error 0.039912, ratio 1.476, against people 0.042776
+  question price 1, budget 0.5
+    planner: 8.0 questions, most often 1 splits x 1 checks (100% of halves)
+    error over more questions 1.000 (0.998 to 1.002): unresolved
+    error against people minus more questions +0.00000 (-0.00002 to +0.00002)
+      planner: 8.0 questions, error 0.012778, ratio 1.000, against people 0.015642
+      more questions: 8.0 questions, error 0.012778, ratio 1.000, against people 0.015642
+      repeat splits: 4.0 questions, error 0.016966, ratio 1.328, against people 0.019806
+      repeat checks: 5.0 questions, error 0.015074, ratio 1.180, against people 0.017938
+  question price 1, budget 1.0
+    planner: 17.0 questions, most often 1 splits x 1 checks (100% of halves)
+    error over more questions 1.000 (1.000 to 1.000): unresolved
+    error against people minus more questions +0.00000 (+0.00000 to +0.00000)
+      planner: 17.0 questions, error 0.005227, ratio 1.000, against people 0.008091
+      more questions: 17.0 questions, error 0.005227, ratio 1.000, against people 0.008091
+      repeat splits: 8.0 questions, error 0.007750, ratio 1.483, against people 0.010589
+      repeat checks: 10.0 questions, error 0.006794, ratio 1.300, against people 0.009659
+  question price 1, budget 2.0
+    planner: 34.0 questions, most often 1 splits x 1 checks (100% of halves)
+    error over more questions 1.000 (1.000 to 1.000): unresolved
+    error against people minus more questions +0.00000 (+0.00000 to +0.00000)
+      planner: 34.0 questions, error 0.001871, ratio 1.000, against people 0.004735
+      more questions: 34.0 questions, error 0.001871, ratio 1.000, against people 0.004735
+      repeat splits: 17.0 questions, error 0.002870, ratio 1.534, against people 0.005709
+      repeat checks: 20.0 questions, error 0.002655, ratio 1.419, against people 0.005519
+  question price 1, budget 3.0
+    planner: 34.0 questions, most often 2 splits x 1 checks (100% of halves)
+    error over more questions 0.527 (0.518 to 0.537): planner has less error
+    error against people minus more questions -0.00091 (-0.00109 to -0.00072)
+      planner: 34.0 questions, error 0.000986, ratio 0.527, against people 0.003830
+      more questions: 34.0 questions, error 0.001871, ratio 1.000, against people 0.004735
+      repeat splits: 25.0 questions, error 0.001482, ratio 0.792, against people 0.004322
+      repeat checks: 30.0 questions, error 0.001275, ratio 0.681, against people 0.004139
+  question price 5, budget 0.25
+    planner: 1.0 questions, most often 2 splits x 2 checks (100% of halves)
+    error over more questions 0.627 (0.580 to 0.677): planner has less error
+    error against people minus more questions -0.04206 (-0.04802 to -0.03610)
+      planner: 1.0 questions, error 0.070574, ratio 0.627, against people 0.073417
+      more questions: 1.0 questions, error 0.112616, ratio 1.000, against people 0.115480
+      repeat splits: 1.0 questions, error 0.072267, ratio 0.642, against people 0.075106
+      repeat checks: 1.0 questions, error 0.081309, ratio 0.722, against people 0.084173
+  question price 5, budget 0.5
+    planner: 2.0 questions, most often 2 splits x 2 checks (100% of halves)
+    error over more questions 0.622 (0.575 to 0.672): planner has less error
+    error against people minus more questions -0.02104 (-0.02402 to -0.01806)
+      planner: 2.0 questions, error 0.034548, ratio 0.622, against people 0.037391
+      more questions: 2.0 questions, error 0.055566, ratio 1.000, against people 0.058430
+      repeat splits: 2.0 questions, error 0.035400, ratio 0.637, against people 0.038239
+      repeat checks: 2.0 questions, error 0.039912, ratio 0.718, against people 0.042776
+  question price 5, budget 1.0
+    planner: 4.4 questions, most often 2 splits x 2 checks (58% of halves)
+    error over more questions 0.784 (0.723 to 0.850): planner has less error
+    error against people minus more questions -0.00463 (-0.00580 to -0.00346)
+      planner: 4.4 questions, error 0.016728, ratio 0.784, against people 0.019570
+      more questions: 5.0 questions, error 0.021335, ratio 1.000, against people 0.024199
+      repeat splits: 4.0 questions, error 0.016966, ratio 0.795, against people 0.019806
+      repeat checks: 4.0 questions, error 0.019213, ratio 0.901, against people 0.022078
+  question price 5, budget 2.0
+    planner: 8.8 questions, most often 2 splits x 2 checks (58% of halves)
+    error over more questions 0.858 (0.786 to 0.936): planner has less error
+    error against people minus more questions -0.00129 (-0.00191 to -0.00066)
+      planner: 8.8 questions, error 0.007625, ratio 0.858, against people 0.010467
+      more questions: 11.0 questions, error 0.008888, ratio 1.000, against people 0.011752
+      repeat splits: 8.0 questions, error 0.007750, ratio 0.872, against people 0.010589
+      repeat checks: 9.0 questions, error 0.007714, ratio 0.868, against people 0.010578
+  question price 5, budget 3.0
+    planner: 13.3 questions, most often 2 splits x 2 checks (43% of halves)
+    error over more questions 0.876 (0.805 to 0.953): planner has less error
+    error against people minus more questions -0.00067 (-0.00106 to -0.00028)
+      planner: 13.3 questions, error 0.004578, ratio 0.876, against people 0.007423
+      more questions: 17.0 questions, error 0.005227, ratio 1.000, against people 0.008091
+      repeat splits: 12.0 questions, error 0.004677, ratio 0.895, against people 0.007517
+      repeat checks: 13.0 questions, error 0.004884, ratio 0.934, against people 0.007748

@@ -7,8 +7,8 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 - Primary question: re-split or re-check at equal cost, once all 68 questions are used
 - Done: primary analysis, data loader, sentence rules, draft prompts, evaluator and saved runs (tested with a fake model)
 - Done: pilot passed, see docs/PILOT.md
-- Now: docs/LABELS.md, docs/BUDGET.md and their code are written and tested, awaiting review. Do not run scripts/freeze_labels.py, scripts/analyze_labels.py or scripts/analyze_budget.py without approval
-- Next: lock both together, then open the labels
+- Done: human labels opened after docs/labels.lock.json, both analyses run once, see docs/RESULTS.md. Do not change locked files or methods
+- Next: hand review of 50 disagreements and 50 random sentences, then the report
 
 ## Stack
 - Python 3.12 via uv, numpy. MLX-LM is the optional `mlx` extra.
