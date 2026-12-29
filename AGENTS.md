@@ -7,8 +7,8 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 - Primary question: re-split or re-check at equal cost, once all 68 questions are used
 - Done: primary analysis, data loader, sentence rules, draft prompts, evaluator and saved runs (tested with a fake model)
 - Done: pilot passed, see docs/PILOT.md
-- Now: docs/LABELS.md and its code are written and tested, awaiting review. Do not run scripts/freeze_labels.py or scripts/analyze_labels.py without approval
-- Next: lock or drop the held-out budget test, then open the labels
+- Now: docs/LABELS.md, docs/BUDGET.md and their code are written and tested, awaiting review. Do not run scripts/freeze_labels.py, scripts/analyze_labels.py or scripts/analyze_budget.py without approval
+- Next: lock both together, then open the labels
 
 ## Stack
 - Python 3.12 via uv, numpy. MLX-LM is the optional `mlx` extra.
@@ -37,13 +37,16 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 - `src/claimvariance/allocation.py`: variance, cost and best design for a budget
 - `src/claimvariance/primary.py`: re-split versus re-check ratio, interval, direction and size
 - `src/claimvariance/agreement.py`: agreement with human labels, bias and wrong winners. Takes arrays, never opens labels
+- `src/claimvariance/budget.py`: held-out budget test with exact expected errors
 - `src/claimvariance/replay.py`: held-out paired replay with independent split halves
 - `scripts/audit_sampling.py`, `scripts/audit_placement.py`: pilot checks on probabilities and claim placement
 - `scripts/precision.py`: assumed gap sensitivity
 - `scripts/check_data.py`: verifies the local dataset, prints no labels by system
 - `scripts/simulate_primary.py`: checks the primary analysis on invented studies
 - `scripts/simulate_labels.py`: checks the human-label analysis on invented studies
-- `scripts/freeze_labels.py`, `scripts/analyze_labels.py`: second lock, then the human-label analysis
+- `scripts/simulate_budget.py`: checks the budget test on invented studies
+- `scripts/audit_normal.py`: checks the wrong-winner approximation, opens no labels
+- `scripts/freeze_labels.py`, then `scripts/analyze_labels.py` and `scripts/analyze_budget.py`: second lock, then both analyses
 - `scripts/simulate_design.py`: checks the split share on invented data
 - `experiments/configs/design.toml`: study settings, tests/test_config.py checks them against the code
 - `docs/`: proposal, literature review, methodology, work plan, runbook, references

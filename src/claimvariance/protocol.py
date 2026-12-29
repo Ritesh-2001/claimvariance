@@ -27,10 +27,13 @@ FROZEN = (
 # The comparison with human labels has its own lock, made before any label is opened.
 LABEL_LOCK = "docs/labels.lock.json"
 LABEL_FROZEN = (
+    "docs/BUDGET.md",
     "docs/LABELS.md",
     LOCK,
+    "scripts/analyze_budget.py",
     "scripts/analyze_labels.py",
     "src/claimvariance/agreement.py",
+    "src/claimvariance/budget.py",
 )
 
 

@@ -20,7 +20,7 @@ A sentence is **bad** if it shares a letter or digit with any span a person mark
 ## Also reported
 
 1. **Other methods.** Self-contained minus sentence, and small minus self-contained. These are secondary and not adjusted for multiple comparisons.
-2. **Other measures,** for each method: precision, recall, F1, and the chance that a good sentence has more support than a bad one. The last ignores strictness. If it disagrees with the main result, we say so.
+2. **Other measures,** for each method: precision, recall, F1, and the chance that a good sentence has more support than a bad one. Precision and F1 are computed from **expected confusion counts**, added up over all sentences. They are ratios of expected counts, not the average precision or F1 of many separate runs. The last measure ignores strictness. If it disagrees with the main result, we say so.
 3. **System gaps.** For each of the 15 pairs, the evaluator's gap minus the human gap, with a paired interval.
 4. **Bias beside noise.** Averaged over pairs, squared error against people for these 68 questions splits into two parts:
 
@@ -29,7 +29,7 @@ A sentence is **bad** if it shares a letter or digit with any span a person mark
    ```
 
    The first part is corrected for having only six splits, so it can fall slightly below zero. Rerun noise is shown for one pass, for re-splitting, and for re-checking at token and time costs. This shows whether extra passes help much, or whether bias dominates.
-5. **Wrong winners.** The expected number of pairs where one rerun prefers the system people do not. Shown for all untied pairs, and for pairs where the human gap's own interval excludes zero. It treats rerun noise as normal.
+5. **Wrong winners.** The expected number of pairs where one rerun prefers the system people do not. Shown for all untied pairs, and for pairs where the human gap's own interval excludes zero. It treats rerun noise as normal, which was checked as described below.
 
 **Repeated without "Incorrect Refusal" spans,** since those mark an unhelpful answer more than a false statement. **By task** is exploratory.
 
@@ -37,7 +37,8 @@ A sentence is **bad** if it shares a letter or digit with any span a person mark
 
 - Unit tests compare the formulas with hand calculations and with simulated reruns. A rehearsal runs the real script on invented answers, marks and scores.
 - `scripts/simulate_labels.py` runs 4,000 invented studies in each of six scenarios. Limits were set before the first run: at least 92.5% coverage, and at most 7.5% of studies favouring the wrong method. Coverage was 94.1% to 95.6%, and at most 1.6% favoured the wrong method.
-- In those studies the interval was 0.013 to 0.022 wide, and a true difference of 0.016 was found 94% of the time. Real data will probably vary more.
+- **Normal approximation for wrong winners:** `scripts/audit_normal.py` simulated 20,000 reruns from the saved scores for all 15 pairs, all three methods and up to four designs, without opening labels. Thresholds ran from two standard deviations below the average gap to two above, which covers very close pairs. The largest error in a probability was 0.011, against a limit of 0.02 set beforehand.
+- In the invented studies the interval was 0.013 to 0.022 wide, and a true difference of 0.016 was found 94% of the time. Real data will probably vary more.
 
 ## Limits
 
@@ -48,6 +49,6 @@ A sentence is **bad** if it shares a letter or digit with any span a person mark
 
 ## Before any label is opened
 
-1. Review this page, then lock it with `scripts/freeze_labels.py`. The lock covers this page, the analysis code, the first lock and the saved scores.
-2. The held-out budget test also uses human gaps. The [methodology](METHODOLOGY.md) requires it to be locked before labels are opened, so write and lock it first, or drop it and record that.
+1. Review this page, then lock it with `scripts/freeze_labels.py`. The lock covers this page, the [budget test](BUDGET.md), the code for both, the first lock and the saved scores.
+2. The budget test also uses human gaps, so it is locked at the same time.
 3. The hand review of 50 disagreements and 50 random sentences comes afterwards. It explains the result and does not change it.
