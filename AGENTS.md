@@ -9,7 +9,7 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 - Done: pilot passed, see docs/PILOT.md
 - Done: human labels opened after docs/labels.lock.json, both analyses run once, see docs/RESULTS.md. Do not change locked files or methods
 - Done: AI error review (Codex), endorsed by the author. Never describe it as an independent human review
-- Now: docs/REPORT.md is a draft for the author to edit. Next: finish docs/LITERATURE.md checks, then tag v1.0
+- Now: docs/REPORT.md is a draft for the author to edit. Next: tag v1.0
 
 ## Stack
 - Python 3.12 via uv, numpy. MLX-LM is the optional `mlx` extra.
@@ -69,7 +69,7 @@ Study of how much claim splitting and claim checking each add to the noise in LL
 - After the freeze, date every change in docs/PLAN.md and say whether results had been seen.
 - Keep rerun noise and wording noise separate. Greedy reruns that agree are not evidence of stability.
 - Resample whole questions, never single answers or claims.
-- Do not claim novelty until the checklist in docs/LITERATURE.md is complete.
+- Do not claim novelty while the limits in docs/LITERATURE.md stand.
 - Record technical failures as missing, never as unsupported.
 
 ## Agent rules

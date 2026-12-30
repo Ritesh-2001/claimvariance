@@ -21,7 +21,7 @@ Separately, work on evaluation noise divides variance among items, prompts, judg
 
 The closest recent result swaps extraction and checking models separately and finds that the checker matters more [13]. It compares models, not reruns.
 
-In a targeted search we found no study that does this for a factuality score. Repeating claim splits is not new in itself [10], and neither are nested variance or budget planning. Our [literature review](LITERATURE.md) lists checks that are still open, so we do not claim to be first.
+In a targeted search we found no study that does this for a factuality score. Repeating claim splits is not new in itself [10], and neither are nested variance or budget planning. Our [literature review](LITERATURE.md) states its limits, so we do not claim to be first.
 
 ## 2. Method
 

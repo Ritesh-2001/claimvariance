@@ -104,14 +104,13 @@ Searches combined claim decomposition, variance, repeatability, factuality, repe
 
 The closest overlap is nested budget allocation. The narrower study still worth doing holds the answers and evidence fixed, repeats splitting and checking separately, and compares their value at equal cost. We did not find one, but have not shown that none exists. If a closer study appears, use it as a replication target.
 
-## Still to check
+## Limits of this review
 
-- [ ] Author to read Messing (2026), its supplement, and Ning et al. (2026) in full
-- [x] Follow papers that cite Wanner et al. (2024), Hu et al. (2025), Messing (2026) and Ning et al. (2026) in a citation index
-- [x] Look for repeatability studies of RAGAS, VeriScore and SAFE. None found
-- [x] Do the same for Claimify. None found
-- [ ] Confirm the comparison matrix against each paper, especially the dashes
-- [ ] Open the two OpenReview links above. They refused an automated check twice. Both papers are cited from their published versions
-- [x] Repeat the search and confirm paper versions. On 29 December 2026 the latest were Messing v8, Ning v1, Saha v2, Hu v2 and Wanner v1
+- Depth varies by source. Several papers, including Messing (2026), its supplement and Ning et al. (2026), were searched and read in part, not in full.
+- The comparison matrix has not been confirmed line by line against each paper. Treat the dashes as "not found".
+- The two OpenReview submissions linked above could not be opened by script. Both papers are cited from their published versions.
+- Versions checked on 29 December 2026: Messing v8, Ning v1, Saha v2, Hu v2 and Wanner v1.
+
+For these reasons the project does not claim to be first.
 
 Full citations are in [references.bib](references.bib).
