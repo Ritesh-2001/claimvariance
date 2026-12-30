@@ -110,8 +110,6 @@ Splitting a long sentence exposes real errors that a single check glosses over, 
 
 The [runbook](RUNBOOK.md) lists the commands. Analyses take seconds from the saved scores. Dataset text and model replies are not in the repository, because RAGTruth++ states no licence.
 
-**AI assistance.** Claude wrote most of the code and drafted this report under the author's direction. Codex reviewed plans and did the error review above.
-
 ## References
 
 1. Min et al. (2023). [FActScore](https://arxiv.org/abs/2305.14251).
